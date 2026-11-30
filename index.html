@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#573725">
+<title>C & G | Confecciones y Artesanías</title>
+<meta name="description" content="Confecciones y artesanías en cuero hechas a mano en Antofagasta.">
+
+<style>
+:root {
+  --fondo: #f7efe3;
+  --papel: #fffaf2;
+  --cuero: #70452d;
+  --oscuro: #38251d;
+  --acento: #bd874e;
+  --texto: #38251d;
+  --decoracion: #e6c7a0;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at top right, var(--decoracion), transparent 48%),
+    var(--fondo);
+  transition: background-color .7s, color .7s;
+}
+
+header {
+  background: var(--oscuro);
+  color: #fff7e9;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.barra {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marca { font-size: 1.4rem; font-weight: bold; }
+
+nav a {
+  color: #fff7e9;
+  text-decoration: none;
+  margin-left: 12px;
+  font-size: .9rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo {
+  display: block;
+  width: min(320px, 82vw);
+  max-height: 350px;
+  object-fit: contain;
+  margin: auto;
+  filter: drop-shadow(0 9px 15px #0004);
+  animation: aparecer .8s ease;
+}
+
+h1, h2 { color: var(--cuero); }
+
+.hero h1 { margin-bottom: 8px; }
+
+.subtitulo {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.tarjeta {
+  background: var(--papel);
+  border: 1px solid #b68c6644;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 7px 22px #00000010;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+
+.categoria {
+  text-align: center;
+  padding: 23px 12px;
+  border-radius: 15px;
+  background: var(--papel);
+  border: 1px solid #ad805766;
+  font-weight: bold;
+}
+
+.boton {
+  display: inline-block;
+  padding: 13px 20px;
+  background: var(--cuero);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.portada {
+  width: 100%;
+  max-height: 470px;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.centrado { text-align: center; }
+
+.seccion { margin: 35px 0; }
+
+footer {
+  padding: 30px 15px;
+  background: var(--oscuro);
+  color: white;
+  text-align: center;
+}
+
+footer a { color: #ffe1ae; }
+
+.adornos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.adorno {
+  position: absolute;
+  top: -35px;
+  font-size: 25px;
+  opacity: .7;
+  animation: caer 13s linear infinite;
+}
+
+@keyframes caer {
+  from { transform: translateY(-40px) rotate(0deg); }
+  to { transform: translateY(700px) rotate(250deg); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  nav a { margin-left: 5px; font-size: .75rem; }
+  .marca { font-size: 1.1rem; }
+  .hero { padding: 25px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="barra">
+    <div class="marca">C & G</div>
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#personalizados">Personalizados</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="adornos" id="adornos"></div>
+
+  <img
+    id="logoTemporada"
+    class="logo"
+    src="logo-normal.jpg"
+    alt="C & G Confecciones y Artesanías"
+  >
+
+  <h1 id="tituloTemporada">Artesanía hecha con dedicación</h1>
+  <p class="subtitulo" id="mensajeTemporada">
+    Confecciones en cuero hechas a mano.
+  </p>
+
+  <a class="boton" href="#catalogo">Explorar catálogo</a>
+</section>
+
+<main class="contenedor">
+
+<section class="seccion">
+  <img
+    class="portada"
+    src="portada-local.png"
+    alt="Nuestro local de artesanías"
+  >
+  <div class="centrado">
+    <h2>Visita nuestro local</h2>
+    <p>Plaza Sotomayor, puesto 22, Antofagasta.</p>
+    <p>Sector Matta con Uribe.</p>
+  </div>
+</section>
+
+<section class="seccion" id="catalogo">
+  <h2 class="centrado">Nuestro catálogo</h2>
+  <div class="cuadricula">
+    <div class="categoria">Sandalias</div>
+    <div class="categoria">Carteras</div>
+    <div class="categoria">Bolsos</div>
+    <div class="categoria">Cinturones</div>
+    <div class="categoria">Billeteras</div>
+    <div class="categoria">Monederos</div>
+    <div class="categoria">Pecheras</div>
+    <div class="categoria">Otras artesanías</div>
+  </div>
+  <p class="centrado">
+    Próximamente podrás explorar los productos con sus fotografías y precios.
+  </p>
+</section>
+
+<section class="seccion" id="personalizados">
+  <div class="tarjeta centrado">
+    <h2>Tu idea, nuestra creación</h2>
+    <p>Realizamos confecciones personalizadas durante todo el año.</p>
+    <p>Solicítalas con al menos 7 días de anticipación.</p>
+    <p>50 % de abono y 50 % restante al retirar.</p>
+    <a class="boton"
+       href="https://wa.me/56990415506?text=Hola%2C%20quiero%20consultar%20por%20una%20confecci%C3%B3n%20personalizada."
+       target="_blank" rel="noopener noreferrer">
+      Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<section class="seccion centrado" id="contacto">
+  <h2>Contáctanos</h2>
+  <p>Lunes a viernes, de 10:00 a 18:00.</p>
+  <p>Sábados y domingos cerrado.</p>
+  <p>Retiro en local y envíos coordinados.</p>
+
+  <a class="boton" href="https://wa.me/56990415506"
+     target="_blank" rel="noopener noreferrer">
+    WhatsApp 1
+  </a>
+  <a class="boton" href="https://wa.me/56975744436"
+     target="_blank" rel="noopener noreferrer">
+    WhatsApp 2
+  </a>
+  <p>
+    <a href="https://www.facebook.com/share/1CwLgcYJBo/"
+       target="_blank" rel="noopener noreferrer">
+      Visítanos en Facebook
+    </a>
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <strong>C & G Confecciones y Artesanías</strong>
+  <p>Hecho a mano en Antofagasta, Chile.</p>
+</footer>
+
+<script>
+const temas = {
+  normal: {
+    logo: "logo-normal.jpg",
+    titulo: "Artesanía hecha con dedicación",
+    mensaje: "Confecciones en cuero hechas a mano.",
+    fondo: "#f7efe3",
+    papel: "#fffaf2",
+    cuero: "#70452d",
+    oscuro: "#38251d",
+    decoracion: "#e6c7a0",
+    simbolos: []
+  },
+  verano: {
+    logo: "logo-verano.png",
+    titulo: "Temporada de playa",
+    mensaje: "Descubre nuestras sandalias y bolsos artesanales.",
+    fondo: "#fff2d7",
+    papel: "#fffaf0",
+    cuero: "#a66b36",
+    oscuro: "#65452e",
+    decoracion: "#b8e7e3",
+    simbolos: ["☀️", "🐚", "🌺"]
+  },
+  otono: {
+    logo: "logo-otono.png",
+    titulo: "Colores de otoño",
+    mensaje: "Artesanía para acompañarte en cada estación.",
+    fondo: "#f2dfc9",
+    papel: "#fff5e9",
+    cuero: "#8d4e2d",
+    oscuro: "#4b2c23",
+    decoracion: "#e2a46e",
+    simbolos: ["🍂", "🍁"]
+  },
+  invierno: {
+    logo: "logo-invierno.png",
+    titulo: "Invierno artesanal",
+    mensaje: "Detalles únicos hechos con dedicación.",
+    fondo: "#e4eaf0",
+    papel: "#f9fbff",
+    cuero: "#69566b",
+    oscuro: "#302b42",
+    decoracion: "#becddf",
+    simbolos: ["❄️", "✦"]
+  },
+  primavera: {
+    logo: "logo-primavera.png",
+    titulo: "Florece la artesanía",
+    mensaje: "Una temporada llena de color y creatividad.",
+    fondo: "#f7e9e8",
+    papel: "#fffaf8",
+    cuero: "#885d57",
+    oscuro: "#49343c",
+    decoracion: "#d4e8b6",
+    simbolos: ["🌸", "🌼", "🦋"]
+  },
+  halloween: {
+    logo: "logo-halloween.png",
+    titulo: "Especial Halloween",
+    mensaje: "Una temporada llena de magia artesanal.",
+    fondo: "#2c2032",
+    papel: "#443344",
+    cuero: "#f3b66e",
+    oscuro: "#1b1322",
+    decoracion: "#60405a",
+    simbolos: ["🎃", "🦇", "✦"]
+  },
+  navidad: {
+    logo: "logo-navidad.png",
+    titulo: "Navidad artesanal",
+    mensaje: "Regala algo único, hecho a mano.",
+    fondo: "#f3e9dc",
+    papel: "#fffaf2",
+    cuero: "#9b3e37",
+    oscuro: "#492c2b",
+    decoracion: "#d2ad86",
+    simbolos: ["🎄", "⭐", "🎁"]
+  },
+  patrias: {
+    logo: "logo-fiestas-patrias.png",
+    titulo: "Celebremos nuestras tradiciones",
+    mensaje: "Confecciones y artesanías hechas en Chile.",
+    fondo: "#f4e9df",
+    papel: "#fffaf5",
+    cuero: "#a34139",
+    oscuro: "#3d354d",
+    decoracion: "#c8d8ec",
+    simbolos: ["🇨🇱", "⭐"]
+  },
+  valentin: {
+    logo: "logo-san-valentin.png",
+    titulo: "Especial San Valentín",
+    mensaje: "Detalles hechos con cariño.",
+    fondo: "#f9e6e8",
+    papel: "#fff8f9",
+    cuero: "#a94760",
+    oscuro: "#593041",
+    decoracion: "#efb5c4",
+    simbolos: ["❤️", "🌹"]
+  },
+  madre: {
+    logo: "logo-dia-madre.png",
+    titulo: "Día de la Madre",
+    mensaje: "Un regalo artesanal para alguien especial.",
+    fondo: "#f8e9ee",
+    papel: "#fffafb",
+    cuero: "#a45b76",
+    oscuro: "#583949",
+    decoracion: "#eac3d2",
+    simbolos: ["🌷", "🌸"]
+  },
+  padre: {
+    logo: "logo-dia-padre.png",
+    titulo: "Día del Padre",
+    mensaje: "Regalos únicos hechos a mano.",
+    fondo: "#eee5db",
+    papel: "#fffaf4",
+    cuero: "#76533d",
+    oscuro: "#352d2a",
+    decoracion: "#c6a986",
+    simbolos: ["⭐", "✦"]
+  },
+  nuevo: {
+    logo: "logo-ano-nuevo.png",
+    titulo: "Feliz Año Nuevo",
+    mensaje: "Comienza el año con artesanía y nuevas ideas.",
+    fondo: "#eee5d8",
+    papel: "#fffaf1",
+    cuero: "#9a7637",
+    oscuro: "#302b2a",
+    decoracion: "#e9d4a4",
+    simbolos: ["✨", "⭐", "🎆"]
+  }
+};
+
+// Fecha y hora oficiales de Chile
+function fechaChile() {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(new Date());
+
+  const obtener = tipo =>
+    Number(partes.find(p => p.type === tipo).value);
+
+  return {
+    anio: obtener("year"),
+    mes: obtener("month"),
+    dia: obtener("day")
+  };
+}
+
+function domingoDelMes(anio, mes, numero) {
+  const primerDia = new Date(Date.UTC(anio, mes - 1, 1)).getUTCDay();
+  return 1 + ((7 - primerDia) % 7) + (numero - 1) * 7;
+}
+
+function elegirTema() {
+  const { anio, mes, dia } = fechaChile();
+
+  // Celebraciones: prioridad sobre estaciones
+  if (mes === 1 && dia <= 7) return "nuevo";
+  if (mes === 2 && dia <= 14) return "valentin";
+
+  // Día de la Madre: segundo domingo de mayo
+  if (mes === 5) {
+    const fecha = domingoDelMes(anio, 5, 2);
+    if (dia >= fecha - 7 && dia <= fecha) return "madre";
+  }
+
+  // Día del Padre: tercer domingo de junio
+  if (mes === 6) {
+    const fecha = domingoDelMes(anio, 6, 3);
+    if (dia >= fecha - 7 && dia <= fecha) return "padre";
+  }
+
+  if (mes === 9 && dia <= 19) return "patrias";
+  if (mes === 10 && dia >= 25) return "halloween";
+  if (mes === 12 && dia >= 1 && dia <= 25) return "navidad";
+  if (mes === 12 && dia >= 26) return "nuevo";
+
+  // Estaciones aproximadas del hemisferio sur
+  if (mes === 12 || mes <= 2) return "verano";
+  if (mes >= 3 && mes <= 5) return "otono";
+  if (mes >= 6 && mes <= 8) return "invierno";
+  return "primavera";
+}
+
+function aplicarTema(nombre) {
+  const tema = temas[nombre] || temas.normal;
+  const raiz = document.documentElement;
+
+  raiz.style.setProperty("--fondo", tema.fondo);
+  raiz.style.setProperty("--papel", tema.papel);
+  raiz.style.setProperty("--cuero", tema.cuero);
+  raiz.style.setProperty("--oscuro", tema.oscuro);
+  raiz.style.setProperty("--decoracion", tema.decoracion);
+
+  const logo = document.getElementById("logoTemporada");
+  logo.src = tema.logo;
+  logo.onerror = function() {
+    this.onerror = null;
+    this.src = "logo-normal.jpg";
+  };
+
+  document.getElementById("tituloTemporada").textContent = tema.titulo;
+  document.getElementById("mensajeTemporada").textContent = tema.mensaje;
+
+  const contenedor = document.getElementById("adornos");
+  contenedor.replaceChildren();
+
+  // Adornos suaves en el encabezado
+  for (let i = 0; i < 12 && tema.simbolos.length; i++) {
+    const adorno = document.createElement("span");
+    adorno.className = "adorno";
+    adorno.textContent = tema.simbolos[i % tema.simbolos.length];
+    adorno.style.left = (i * 8.5) + "%";
+    adorno.style.animationDelay = (-i * 1.3) + "s";
+    adorno.style.animationDuration = (11 + i % 5) + "s";
+    contenedor.appendChild(adorno);
+  }
+}
+
+function actualizarTemporada() {
+  aplicarTema(elegirTema());
+}
+
+actualizarTemporada();
+
+// Actualizar aunque la página permanezca abierta
+setInterval(actualizarTemporada, 60 * 60 * 1000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) actualizarTemporada();
+});
+</script>
+
+</body>
+</html>
