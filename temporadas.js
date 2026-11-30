@@ -4,7 +4,7 @@
 "use strict";
 
 /* =================================
-   LOGOS ORIGINALES Y ESTACIONES
+   ESTACIONES Y LOGOS ORIGINALES
 ================================= */
 
 const estaciones = {
@@ -12,9 +12,7 @@ const estaciones = {
  primavera:{
 
   logo:"logo-primavera.png",
-
   titulo:"Florece la artesanía",
-
   texto:"Una temporada llena de color y creatividad.",
 
   fondo:"#f7e9e7",
@@ -36,9 +34,7 @@ const estaciones = {
  verano:{
 
   logo:"logo-verano.png",
-
   titulo:"Un verano artesanal",
-
   texto:"Disfruta el sol con nuestras creaciones.",
 
   fondo:"#fff1d9",
@@ -60,9 +56,7 @@ const estaciones = {
  otono:{
 
   logo:"logo-otono.png",
-
   titulo:"La calidez del otoño",
-
   texto:"Tradición artesanal en cada detalle.",
 
   fondo:"#f4e4d4",
@@ -84,9 +78,7 @@ const estaciones = {
  invierno:{
 
   logo:"logo-invierno.png",
-
   titulo:"La calidez de lo artesanal",
-
   texto:"Creaciones que acompañan cada temporada.",
 
   fondo:"#edf1f5",
@@ -231,6 +223,8 @@ function obtenerEstacion(fecha){
 
  const {mes,dia} = fecha;
 
+ /* VERANO */
+
  if(
   (mes===12 && dia>=21) ||
   mes===1 ||
@@ -241,11 +235,15 @@ function obtenerEstacion(fecha){
 
  }
 
+ /* OTOÑO */
+
  if(mes>=3 && mes<=5){
 
   return "otono";
 
  }
+
+ /* INVIERNO */
 
  if(mes>=6 && mes<=8){
 
@@ -253,12 +251,14 @@ function obtenerEstacion(fecha){
 
  }
 
+ /* PRIMAVERA */
+
  return "primavera";
 
 }
 
 /* =================================
-   CELEBRACIONES ANUALES
+   CÁLCULO DE DOMINGOS
 ================================= */
 
 function domingoDelMes(anio,mes,numero){
@@ -272,14 +272,22 @@ function domingoDelMes(anio,mes,numero){
 
 }
 
+/* =================================
+   CALENDARIO DE CELEBRACIONES
+================================= */
+
 function obtenerCelebracion(fecha){
 
  const {anio,mes,dia} = fecha;
 
- const diaMadre = domingoDelMes(anio,5,2);
- const diaPadre = domingoDelMes(anio,6,3);
+ const diaMadre =
+  domingoDelMes(anio,5,2);
 
- /* ANIVERSARIO C & G */
+ const diaPadre =
+  domingoDelMes(anio,6,3);
+
+ /* ANIVERSARIO C & G
+    13 DE DICIEMBRE */
 
  if(mes===12 && dia===13){
 
@@ -287,7 +295,8 @@ function obtenerCelebracion(fecha){
 
  }
 
- /* AÑO NUEVO */
+ /* AÑO NUEVO
+    30 DICIEMBRE AL 2 ENERO */
 
  if(
   (mes===12 && dia>=30) ||
@@ -298,7 +307,8 @@ function obtenerCelebracion(fecha){
 
  }
 
- /* NAVIDAD */
+ /* NAVIDAD
+    1 AL 24 DE DICIEMBRE */
 
  if(mes===12 && dia<=24){
 
@@ -306,17 +316,27 @@ function obtenerCelebracion(fecha){
 
  }
 
- /* 25 AL 29: SIN CELEBRACIÓN */
+ /* 25 AL 29 DE DICIEMBRE
+    SOLO LOGO DE ESTACIÓN */
 
- if(mes===12 && dia>=25 && dia<=29){
+ if(
+  mes===12 &&
+  dia>=25 &&
+  dia<=29
+ ){
 
   return null;
 
  }
 
- /* SAN VALENTÍN */
+ /* SAN VALENTÍN
+    7 AL 14 DE FEBRERO */
 
- if(mes===2 && dia>=7 && dia<=14){
+ if(
+  mes===2 &&
+  dia>=7 &&
+  dia<=14
+ ){
 
   return "sanValentin";
 
@@ -346,21 +366,31 @@ function obtenerCelebracion(fecha){
 
  }
 
- /* FIESTAS PATRIAS */
+ /* FIESTAS PATRIAS
+    1 AL 19 DE SEPTIEMBRE */
 
- if(mes===9 && dia<=19){
+ if(
+  mes===9 &&
+  dia<=19
+ ){
 
   return "fiestasPatrias";
 
  }
 
- /* HALLOWEEN */
+ /* HALLOWEEN
+    25 OCTUBRE AL 30 NOVIEMBRE */
 
- if(mes===10 && dia>=25){
+ if(
+  (mes===10 && dia>=25) ||
+  mes===11
+ ){
 
   return "halloween";
 
  }
+
+ /* SIN CELEBRACIÓN ACTIVA */
 
  return null;
 
@@ -435,6 +465,11 @@ function cargarLogo(elemento,archivo){
 
  elemento.onerror = function(){
 
+  console.warn(
+   "No se encontró el logo:",
+   archivo
+  );
+
   this.onerror = null;
 
   this.src = "logo-normal.jpg";
@@ -446,7 +481,7 @@ function cargarLogo(elemento,archivo){
 }
 
 /* =================================
-   ACTUALIZAR TODA LA TEMPORADA
+   ACTUALIZAR TEMPORADA
 ================================= */
 
 function actualizarTemporada(){
@@ -467,7 +502,10 @@ function actualizarTemporada(){
   ? celebraciones[nombreCelebracion]
   : null;
 
- const raiz = document.documentElement;
+ const raiz =
+  document.documentElement;
+
+ /* COLORES CÁLIDOS DE ESTACIÓN */
 
  raiz.style.setProperty(
   "--fondo",estacion.fondo
@@ -497,7 +535,8 @@ function actualizarTemporada(){
   "--borde",estacion.borde
  );
 
- /* PRIMER LOGO: ESTACIÓN */
+ /* PRIMER LOGO
+    ESTACIÓN DEL AÑO */
 
  const logoEstacion =
   document.getElementById("logo-estacion");
@@ -507,7 +546,8 @@ function actualizarTemporada(){
   estacion.logo
  );
 
- /* SEGUNDO LOGO: CELEBRACIÓN */
+ /* SEGUNDO LOGO
+    CELEBRACIÓN ACTIVA */
 
  const logoCelebracion =
   document.getElementById("logo-celebracion");
@@ -524,17 +564,21 @@ function actualizarTemporada(){
 
   logoCelebracion.hidden = false;
 
-  contenedorLogos.classList.remove("unico");
+  contenedorLogos.classList.remove(
+   "unico"
+  );
 
  }else{
 
   logoCelebracion.hidden = true;
 
-  contenedorLogos.classList.add("unico");
+  contenedorLogos.classList.add(
+   "unico"
+  );
 
  }
 
- /* TEXTOS */
+ /* TEXTOS DE TEMPORADA */
 
  document.getElementById(
   "titulo-temporada"
@@ -544,16 +588,22 @@ function actualizarTemporada(){
   "texto-temporada"
  ).textContent = estacion.texto;
 
- const mensaje = document.getElementById(
-  "mensaje-celebracion"
- );
+ const mensaje =
+  document.getElementById(
+   "mensaje-celebracion"
+  );
 
  mensaje.hidden = !celebracion;
 
  mensaje.textContent =
-  celebracion ? celebracion.mensaje : "";
+  celebracion
+  ? celebracion.mensaje
+  : "";
 
- /* ANIVERSARIO AUTOMÁTICO */
+ /* =================================
+    ANIVERSARIO AUTOMÁTICO
+    FUNDACIÓN: 13 DICIEMBRE 2018
+ ================================= */
 
  const aniversario =
   document.getElementById("aniversario");
@@ -561,11 +611,13 @@ function actualizarTemporada(){
  aniversario.hidden =
   nombreCelebracion!=="aniversario";
 
- const anos = fecha.anio-2018;
+ const anos =
+  fecha.anio-2018;
 
  document.getElementById(
   "numero-aniversario"
- ).textContent = anos+" años";
+ ).textContent =
+  anos+" años";
 
  let antiguedad = anos;
 
@@ -585,12 +637,18 @@ function actualizarTemporada(){
 
  document.getElementById(
   "anio"
- ).textContent = fecha.anio;
+ ).textContent =
+  fecha.anio;
 
- /* ADORNOS DE ESTACIÓN Y CELEBRACIÓN */
+ /* =================================
+    ADORNOS DE ESTACIÓN Y CELEBRACIÓN
+ ================================= */
 
  const adornos = celebracion
-  ? [...estacion.adornos,...celebracion.adornos]
+  ? [
+     ...estacion.adornos,
+     ...celebracion.adornos
+    ]
   : estacion.adornos;
 
  crearAdornos(
@@ -598,14 +656,18 @@ function actualizarTemporada(){
   nombreEstacion+"-"+nombreCelebracion
  );
 
- /* PRODUCTOS DESTACADOS */
+ /* =================================
+    PRODUCTOS DESTACADOS
+ ================================= */
 
  document.getElementById(
   "texto-destacados"
  ).textContent =
   estacion.categorias.join(" · ");
 
- if(typeof actualizarDestacados==="function"){
+ if(
+  typeof actualizarDestacados==="function"
+ ){
 
   actualizarDestacados(
    estacion.categorias
@@ -626,10 +688,14 @@ function iniciar(){
 
  actualizarTemporada();
 
+ /* REVISAR CADA MINUTO */
+
  setInterval(
   actualizarTemporada,
   60000
  );
+
+ /* ACTUALIZAR AL VOLVER A LA PÁGINA */
 
  document.addEventListener(
   "visibilitychange",()=>{
