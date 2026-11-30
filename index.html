@@ -322,10 +322,26 @@ dialog{
  border:1px solid var(--borde);
  border-radius:18px;
  padding:25px;
+ text-align:center;
 }
 
 dialog::backdrop{
  background:#0007;
+}
+
+.contacto-whatsapp{
+ display:block;
+ background:#288451;
+ color:white;
+ text-decoration:none;
+ border-radius:12px;
+ padding:16px;
+ margin:12px 0;
+ font-size:17px;
+}
+
+.contacto-whatsapp:hover{
+ background:#1c693e;
 }
 
 [hidden]{display:none!important}
@@ -502,7 +518,7 @@ Solicítalas con al menos 7 días de anticipación.
 50 % de abono y 50 % restante al retirar.
 </p>
 
-<button class="boton"
+<button class="boton whatsapp"
  data-whatsapp="Hola C & G, quisiera consultar por una confección personalizada.">
 Consultar por WhatsApp
 </button>
@@ -529,6 +545,11 @@ Descubre nuestras creaciones artesanales.
 <div class="rejilla"
  id="lista-promociones"></div>
 
+<button class="boton whatsapp"
+ data-whatsapp="Hola C & G, quisiera consultar por sus promociones disponibles.">
+Consultar promociones
+</button>
+
 </section>
 
 <section class="panel" id="novedades">
@@ -537,6 +558,11 @@ Descubre nuestras creaciones artesanales.
 
 <div class="rejilla"
  id="lista-novedades"></div>
+
+<button class="boton whatsapp"
+ data-whatsapp="Hola C & G, quisiera conocer sus nuevas creaciones.">
+Consultar novedades
+</button>
 
 </section>
 
@@ -679,13 +705,14 @@ y creciendo en familia.
 
 <p>Sector Matta con Uribe.</p>
 
+<p>
+Estamos disponibles para responder tus consultas
+y ayudarte con tus pedidos personalizados.
+</p>
+
 <button class="boton whatsapp"
  data-whatsapp="Hola C & G, quisiera consultar por sus productos.">
-WhatsApp
-</button>
-
-<button class="boton" id="facebook">
-Facebook
+Contactar por WhatsApp
 </button>
 
 </section>
@@ -719,21 +746,35 @@ Administración privada
 
 <h3 id="ventana-titulo"></h3>
 
-<p id="ventana-texto"></p>
+<div id="ventana-texto"></div>
 
 <button class="boton" id="cerrar-ventana">
 Cerrar
 </button>
 
 </dialog>
-
 <script>
 
-/* CONFIGURACIÓN COMERCIAL */
+/* =================================
+   CONTACTOS COMERCIALES
+================================= */
 
 const CONFIG = {
- whatsapp:"",
- facebook:""
+
+ whatsapp:[
+
+  {
+   numero:"56990415506",
+   nombre:"+56 9 9041 5506"
+  },
+
+  {
+   numero:"56975744436",
+   nombre:"+56 9 7574 4436"
+  }
+
+ ]
+
 };
 
 const $ = id => document.getElementById(id);
@@ -745,52 +786,99 @@ let fotosTrabajo = [];
 let fotosHistoria = [];
 let categoriaActual = "";
 
+/* =================================
+   VENTANAS
+================================= */
+
 function mostrarVentana(titulo,texto){
 
  $("ventana-titulo").textContent = titulo;
+
  $("ventana-texto").textContent = texto;
+
  $("ventana").showModal();
 
 }
 
 $("cerrar-ventana").onclick = () => {
+
  $("ventana").close();
+
 };
+
+/* =================================
+   WHATSAPP: DOS CONTACTOS
+================================= */
 
 function abrirWhatsApp(mensaje){
 
- const numero = CONFIG.whatsapp.replace(/\D/g,"");
+ const ventana = $("ventana");
 
- if(!numero){
+ const contenido = $("ventana-texto");
 
-  mostrarVentana(
-   "WhatsApp",
-   "Contacto comercial pendiente de configuración."
-  );
+ $("ventana-titulo").textContent =
+  "Contacta con C & G";
 
-  return;
+ contenido.replaceChildren();
 
- }
+ const texto = document.createElement("p");
 
- window.open(
-  "https://wa.me/"+numero+
-  "?text="+encodeURIComponent(mensaje),
-  "_blank",
-  "noopener,noreferrer"
- );
+ texto.textContent =
+  "Selecciona el número al que deseas escribir.";
+
+ contenido.append(texto);
+
+ CONFIG.whatsapp.forEach(contacto=>{
+
+  const enlace = document.createElement("a");
+
+  enlace.className = "contacto-whatsapp";
+
+  enlace.textContent =
+   "💬 "+contacto.nombre;
+
+  enlace.href =
+   "https://wa.me/"+contacto.numero+
+   "?text="+encodeURIComponent(mensaje);
+
+  enlace.target = "_blank";
+
+  enlace.rel = "noopener noreferrer";
+
+  enlace.onclick = ()=>{
+
+   ventana.close();
+
+  };
+
+  contenido.append(enlace);
+
+ });
+
+ ventana.showModal();
 
 }
 
 document.addEventListener("click",e=>{
 
- const boton = e.target.closest("[data-whatsapp]");
+ const boton =
+  e.target.closest("[data-whatsapp]");
 
  if(boton){
+
   e.preventDefault();
-  abrirWhatsApp(boton.dataset.whatsapp);
+
+  abrirWhatsApp(
+   boton.dataset.whatsapp
+  );
+
  }
 
 });
+
+/* =================================
+   BUSCADOR
+================================= */
 
 function normalizar(texto){
 
@@ -800,6 +888,10 @@ function normalizar(texto){
  .replace(/[\u0300-\u036f]/g,"");
 
 }
+
+/* =================================
+   MOSTRAR PRODUCTOS
+================================= */
 
 function mostrarProductos(lista,id,mensaje){
 
@@ -812,6 +904,7 @@ function mostrarProductos(lista,id,mensaje){
   const p = document.createElement("p");
 
   p.textContent = mensaje;
+
   p.style.gridColumn = "1 / -1";
 
   contenedor.append(p);
@@ -822,55 +915,73 @@ function mostrarProductos(lista,id,mensaje){
 
  lista.forEach(producto=>{
 
-  const tarjeta = document.createElement("article");
+  const tarjeta =
+   document.createElement("article");
 
   tarjeta.className = "producto";
 
   if(producto.imagen){
 
-   const imagen = document.createElement("img");
+   const imagen =
+    document.createElement("img");
 
    imagen.src = producto.imagen;
-   imagen.alt = producto.nombre || "Producto artesanal";
+
+   imagen.alt =
+    producto.nombre || "Producto artesanal";
+
    imagen.loading = "lazy";
 
    tarjeta.append(imagen);
 
   }
 
-  const nombre = document.createElement("h3");
+  const nombre =
+   document.createElement("h3");
 
-  nombre.textContent = producto.nombre || "Producto artesanal";
+  nombre.textContent =
+   producto.nombre || "Producto artesanal";
 
-  const descripcion = document.createElement("p");
+  const descripcion =
+   document.createElement("p");
 
-  descripcion.textContent = producto.descripcion || "";
+  descripcion.textContent =
+   producto.descripcion || "";
 
-  const precio = document.createElement("strong");
+  const precio =
+   document.createElement("strong");
 
   precio.textContent =
    typeof producto.precio === "number"
    ? new Intl.NumberFormat("es-CL",{
+
       style:"currency",
       currency:"CLP"
+
      }).format(producto.precio)
+
    : producto.precio || "Consultar precio";
 
-  const boton = document.createElement("button");
+  const boton =
+   document.createElement("button");
 
-  boton.className = "boton";
-  boton.textContent = "Consultar";
+  boton.className = "boton whatsapp";
+
+  boton.textContent =
+   "Consultar por WhatsApp";
 
   boton.dataset.whatsapp =
    "Hola C & G, quisiera consultar por "+
    nombre.textContent;
 
   tarjeta.append(
+
    nombre,
    descripcion,
    precio,
    document.createElement("br"),
    boton
+
   );
 
   contenedor.append(tarjeta);
@@ -879,9 +990,14 @@ function mostrarProductos(lista,id,mensaje){
 
 }
 
+/* =================================
+   FILTRAR CATÁLOGO
+================================= */
+
 function filtrar(){
 
- const consulta = normalizar($("buscador").value);
+ const consulta =
+  normalizar($("buscador").value);
 
  const lista = productos.filter(p=>{
 
@@ -890,9 +1006,11 @@ function filtrar(){
    p.categoria===categoriaActual;
 
   const texto = normalizar(
+
    (p.nombre||"")+" "+
    (p.descripcion||"")+" "+
    (p.categoria||"")
+
   );
 
   return coincideCategoria &&
@@ -901,11 +1019,17 @@ function filtrar(){
  });
 
  mostrarProductos(
+
   lista,
+
   "productos",
+
   productos.length
+
   ? "No encontramos productos con esos criterios."
+
   : "Próximamente podrás explorar los productos con sus fotografías y precios."
+
  );
 
 }
@@ -915,10 +1039,15 @@ document.querySelectorAll(".categoria")
 
  boton.onclick = ()=>{
 
-  categoriaActual = boton.dataset.categoria;
+  categoriaActual =
+   boton.dataset.categoria;
 
   document.querySelectorAll(".categoria")
-  .forEach(b=>b.classList.remove("activa"));
+  .forEach(b=>{
+
+   b.classList.remove("activa");
+
+  });
 
   boton.classList.add("activa");
 
@@ -931,16 +1060,25 @@ document.querySelectorAll(".categoria")
 $("ver-todos").onclick = ()=>{
 
  categoriaActual = "";
+
  $("buscador").value = "";
 
  document.querySelectorAll(".categoria")
- .forEach(b=>b.classList.remove("activa"));
+ .forEach(b=>{
+
+  b.classList.remove("activa");
+
+ });
 
  filtrar();
 
 };
 
 $("buscador").oninput = filtrar;
+
+/* =================================
+   GALERÍAS DE FOTOGRAFÍAS
+================================= */
 
 function mostrarGaleria(lista,id){
 
@@ -959,19 +1097,27 @@ function mostrarGaleria(lista,id){
 
  lista.forEach(item=>{
 
-  const figura = document.createElement("figure");
+  const figura =
+   document.createElement("figure");
 
-  const imagen = document.createElement("img");
+  const imagen =
+   document.createElement("img");
 
   imagen.src = item.imagen;
-  imagen.alt = item.descripcion || "C & G";
+
+  imagen.alt =
+   item.descripcion || "C & G";
+
   imagen.loading = "lazy";
 
-  const texto = document.createElement("figcaption");
+  const texto =
+   document.createElement("figcaption");
 
-  texto.textContent = item.descripcion || "";
+  texto.textContent =
+   item.descripcion || "";
 
   figura.append(imagen,texto);
+
   contenedor.append(figura);
 
  });
@@ -985,108 +1131,140 @@ $("ver-proceso").onclick = ()=>{
 
 };
 
-$("facebook").onclick = ()=>{
-
- if(CONFIG.facebook){
-
-  window.open(
-   CONFIG.facebook,
-   "_blank",
-   "noopener,noreferrer"
-  );
-
- }else{
-
-  mostrarVentana(
-   "Facebook",
-   "Red social pendiente de configuración."
-  );
-
- }
-
-};
+/* =================================
+   ADMINISTRACIÓN PRIVADA
+================================= */
 
 $("administracion").onclick = ()=>{
 
  mostrarVentana(
+
   "Administración privada",
+
   "El acceso para publicar productos y fotografías será habilitado al conectar la base de datos."
+
  );
 
 };
 
+/* =================================
+   PRODUCTOS DE TEMPORADA
+================================= */
+
 function actualizarDestacados(categorias){
 
  mostrarProductos(
-  productos.filter(p=>categorias.includes(p.categoria)),
+
+  productos.filter(
+   p=>categorias.includes(p.categoria)
+  ),
+
   "productos-destacados",
+
   "Próximamente, nuestras creaciones destacadas."
+
  );
 
 }
+
+/* =================================
+   CARGAR CONTENIDO
+================================= */
 
 async function cargarContenido(){
 
  try{
 
   const respuesta = await fetch(
+
    "./contenido.json",
+
    {cache:"no-store"}
+
   );
 
   if(respuesta.ok){
 
    const datos = await respuesta.json();
 
-   productos = Array.isArray(datos.productos)
+   productos =
+    Array.isArray(datos.productos)
     ? datos.productos : [];
 
-   promociones = Array.isArray(datos.promociones)
+   promociones =
+    Array.isArray(datos.promociones)
     ? datos.promociones : [];
 
-   novedades = Array.isArray(datos.novedades)
+   novedades =
+    Array.isArray(datos.novedades)
     ? datos.novedades : [];
 
-   fotosTrabajo = Array.isArray(datos.manoDeObra)
+   fotosTrabajo =
+    Array.isArray(datos.manoDeObra)
     ? datos.manoDeObra : [];
 
-   fotosHistoria = Array.isArray(datos.historia)
+   fotosHistoria =
+    Array.isArray(datos.historia)
     ? datos.historia : [];
 
   }
 
  }catch(error){
 
-  console.warn("Contenido aún no disponible.");
+  console.warn(
+   "Contenido aún no disponible."
+  );
 
  }
 
  filtrar();
 
  mostrarProductos(
+
   promociones,
+
   "lista-promociones",
+
   "Próximamente, nuevas promociones."
+
  );
 
  mostrarProductos(
+
   novedades,
+
   "lista-novedades",
+
   "Próximamente, nuevas creaciones."
+
  );
 
- mostrarGaleria(fotosTrabajo,"fotos-trabajo");
- mostrarGaleria(fotosHistoria,"fotos-historia");
+ mostrarGaleria(
+  fotosTrabajo,
+  "fotos-trabajo"
+ );
+
+ mostrarGaleria(
+  fotosHistoria,
+  "fotos-historia"
+ );
 
  if(window.actualizarTemporadaCG){
+
   window.actualizarTemporadaCG();
+
  }
 
 }
 
+$("anio").textContent =
+ new Date().getFullYear();
+
 cargarContenido();
 
 </script>
+
+<!-- CÓDIGO B: ESTACIONES Y CELEBRACIONES -->
 
 <script src="temporadas.js?v=4" defer></script>
 
