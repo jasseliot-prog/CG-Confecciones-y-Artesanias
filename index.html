@@ -3,440 +3,577 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#382116">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C & G Confecciones y Artesanías</title>
 
 <style>
-:root {
-  --fondo:#21150e;
-  --cuero:#513321;
-  --panel:#382419;
-  --dorado:#d6ac78;
-  --texto:#f5e5d0;
-  --acento:#a67547;
+:root{
+ --fondo:#f7e9e7;
+ --suave:#dce9c4;
+ --panel:#fffaf8;
+ --titulo:#8d5d55;
+ --texto:#49352c;
+ --boton:#8d5d55;
+ --borde:#e5cfc0;
+ --menu:#443138;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-  margin:0;
-  color:var(--texto);
-  background:radial-gradient(
-    ellipse at top,#68452e,transparent 65%
-  ),var(--fondo);
-  font-family:Georgia,serif;
+ margin:0;
+ background:var(--fondo);
+ color:var(--texto);
+ font-family:Georgia,serif;
 }
-header{
-  text-align:center;
-  padding:22px 15px;
-  border-bottom:2px solid var(--dorado);
-  background:#302016;
-}
-#logo{
-  width:min(100%,420px);
-  max-height:340px;
-  object-fit:contain;
-  border-radius:15px;
-}
-h1,h2,h3{color:var(--dorado)}
-h1{font-size:26px}
-h2{text-align:center;font-size:25px}
-p{line-height:1.8}
+
 nav{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  padding:14px;
-  background:#382419;
-  border-bottom:1px solid #98704c;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ background:var(--menu);
+ color:white;
+ padding:14px 16px;
 }
+
+nav strong{font-size:24px}
+
+nav div{
+ display:flex;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
 nav a{
-  padding:10px 14px;
-  border:1px solid #92704f;
-  border-radius:8px;
-  color:var(--texto);
-  text-decoration:none;
-  font-size:14px;
+ color:white;
+ text-decoration:none;
+ font-size:14px;
 }
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:15px;
+
+h1,h2,h3{color:var(--titulo)}
+p{line-height:1.7}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:28px 15px 65px;
+ background:linear-gradient(
+  120deg,var(--fondo),var(--suave)
+ );
 }
-section{
-  scroll-margin-top:20px;
-  background:var(--panel);
-  border:1px solid #89613f;
-  border-radius:15px;
-  padding:22px 16px;
-  margin:22px 0;
-  box-shadow:0 6px 20px #0004;
+
+.hero-contenido{
+ position:relative;
+ z-index:2;
 }
-.portada{
-  text-align:center;
-  overflow:hidden;
-  padding:0 0 25px;
+
+.logos{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:18px;
+ max-width:850px;
+ margin:auto;
 }
-.portada img{
-  width:100%;
-  max-height:480px;
-  object-fit:cover;
+
+.logos img{
+ width:42%;
+ max-width:310px;
+ height:auto;
+ object-fit:contain;
+ filter:drop-shadow(0 10px 12px #0003);
 }
-.portada p{
-  padding:0 15px;
+
+.logos.unico img{
+ width:70%;
+ max-width:330px;
 }
+
+.hero h1{
+ font-size:clamp(26px,4vw,38px);
+ margin:28px 0 12px;
+}
+
+.hero p{font-size:18px}
+
 .boton{
-  display:inline-block;
-  text-decoration:none;
-  font-family:inherit;
-  font-size:16px;
-  background:linear-gradient(
-    135deg,#a4774e,#694329
-  );
-  color:#fff5e7;
-  border:1px solid var(--dorado);
-  border-radius:9px;
-  padding:13px 20px;
-  cursor:pointer;
-  margin:5px;
+ display:inline-block;
+ padding:13px 22px;
+ margin:5px;
+ border:0;
+ border-radius:10px;
+ background:var(--boton);
+ color:white;
+ text-decoration:none;
+ font:inherit;
+ cursor:pointer;
 }
-.boton:hover{filter:brightness(1.15)}
-.centro{text-align:center}
+
+.boton:hover{filter:brightness(1.08)}
+
+#decoracion{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+
+.adorno{
+ position:absolute;
+ top:-45px;
+ font-size:23px;
+ animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+ from{
+  transform:translate(0,-30px) rotate(0);
+ }
+ to{
+  transform:translate(45px,700px) rotate(120deg);
+ }
+}
+
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:15px;
+}
+
+section{
+ margin:25px 0;
+ scroll-margin-top:20px;
+ text-align:center;
+}
+
+.portada img{
+ width:100%;
+ max-height:600px;
+ object-fit:cover;
+ border-radius:18px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--borde);
+ border-radius:20px;
+ padding:26px 20px;
+ box-shadow:0 5px 20px #7654450c;
+}
+
 .rejilla{
-  display:grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(145px,1fr));
-  gap:14px;
+ display:grid;
+ grid-template-columns:
+ repeat(auto-fit,minmax(140px,1fr));
+ gap:14px;
 }
+
 .categoria{
-  background:linear-gradient(
-    145deg,#61402b,#362318
-  );
-  color:var(--texto);
-  border:1px solid #99714c;
-  border-radius:12px;
-  padding:20px 10px;
-  font-family:inherit;
-  font-size:17px;
-  text-align:center;
-  cursor:pointer;
+ background:var(--panel);
+ border:1px solid var(--borde);
+ border-radius:15px;
+ padding:22px 12px;
+ color:var(--texto);
+ font:inherit;
+ font-weight:bold;
+ cursor:pointer;
 }
-.categoria span{
-  display:block;
-  font-size:34px;
-  margin-bottom:10px;
+
+.categoria.activa{
+ background:var(--boton);
+ color:white;
 }
+
 input{
-  width:100%;
-  padding:14px;
-  background:#21150e;
-  border:1px solid #a4774e;
-  border-radius:10px;
-  color:var(--texto);
-  font-size:16px;
-  margin:8px 0 20px;
+ width:100%;
+ max-width:650px;
+ padding:14px;
+ margin:10px 0 20px;
+ background:var(--panel);
+ color:var(--texto);
+ border:1px solid var(--borde);
+ border-radius:12px;
+ font-size:16px;
 }
-.aviso{
-  background:#25170f;
-  padding:18px;
-  border:1px dashed var(--dorado);
-  border-radius:10px;
-  text-align:center;
+
+.producto{
+ background:var(--panel);
+ border:1px solid var(--borde);
+ border-radius:15px;
+ padding:14px;
 }
+
+.producto img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+.galeria{
+ display:grid;
+ grid-template-columns:
+ repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+}
+
+.galeria figure{margin:0}
+
+.galeria img{
+ width:100%;
+ border-radius:12px;
+}
+
+.galeria figcaption{
+ padding:10px;
+}
+
 .historia{
-  max-width:850px;
-  margin:auto;
+ max-width:850px;
+ margin:auto;
+ text-align:left;
 }
+
 .frase{
-  color:var(--dorado);
-  font-size:19px;
-  text-align:center;
-  font-style:italic;
+ color:var(--titulo);
+ font-size:21px;
+ font-style:italic;
+ text-align:center;
 }
+
 .linea-tiempo{
-  border-left:2px solid var(--dorado);
-  margin:30px 10px;
-  padding-left:24px;
+ border-left:2px solid var(--boton);
+ padding-left:22px;
+ margin:30px 12px;
 }
+
 .momento{
-  position:relative;
-  margin-bottom:25px;
+ position:relative;
+ margin-bottom:25px;
 }
+
 .momento::before{
-  content:"";
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--dorado);
-  position:absolute;
-  left:-31px;
-  top:5px;
+ content:"";
+ position:absolute;
+ left:-29px;
+ top:5px;
+ width:12px;
+ height:12px;
+ border-radius:50%;
+ background:var(--boton);
 }
+
 .momento h3{margin-bottom:5px}
 .momento p{margin-top:0}
-#celebracion{
-  padding:15px;
-  color:var(--dorado);
-  font-size:20px;
-  font-weight:bold;
-  text-align:center;
-}
+
 #aniversario{
-  border:2px solid #e8c18a;
-  border-radius:15px;
-  padding:20px;
-  margin:15px auto;
-  max-width:550px;
-  background:#53351f;
+ background:var(--panel);
+ border:1px solid var(--borde);
+ border-radius:18px;
+ padding:18px;
+ max-width:500px;
+ margin:20px auto;
 }
+
 #numero-aniversario{
-  display:block;
-  font-size:52px;
-  color:#ffe0a8;
+ display:block;
+ font-size:48px;
+ color:var(--titulo);
 }
-.galeria{
-  display:grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(160px,1fr));
-  gap:12px;
-}
-.galeria img{
-  width:100%;
-  border-radius:10px;
-  border:1px solid var(--dorado);
-}
-.galeria figure{
-  margin:0;
-}
-.galeria figcaption{
-  padding:10px;
-  text-align:center;
-}
+
 .whatsapp{
-  background:#237c49;
-  border-color:#48b67b;
+ background:#288451;
+ color:white;
 }
+
 .whatsapp-flotante{
-  position:fixed;
-  right:16px;
-  bottom:18px;
-  z-index:100;
-  background:#168c4c;
-  color:white;
-  padding:14px 18px;
-  border:2px solid #8cdeb0;
-  border-radius:40px;
-  font-size:16px;
-  text-decoration:none;
-  box-shadow:0 4px 15px #0007;
+ position:fixed;
+ bottom:18px;
+ right:18px;
+ z-index:100;
+ background:#288451;
+ color:white;
+ padding:15px 20px;
+ border-radius:40px;
+ border:0;
+ font:inherit;
+ cursor:pointer;
+ box-shadow:0 5px 18px #0003;
 }
+
 footer{
-  background:#1c110b;
-  border-top:1px solid var(--dorado);
-  padding:25px 15px 85px;
-  text-align:center;
+ background:var(--menu);
+ color:#fff5ec;
+ text-align:center;
+ padding:28px 15px 85px;
 }
+
+footer h3{color:#fff5ec}
+
 dialog{
-  background:#382419;
-  color:var(--texto);
-  border:2px solid var(--dorado);
-  border-radius:15px;
-  max-width:90%;
-  width:420px;
-  padding:22px;
+ width:min(90%,420px);
+ background:var(--panel);
+ color:var(--texto);
+ border:1px solid var(--borde);
+ border-radius:18px;
+ padding:25px;
 }
-dialog::backdrop{background:#000b}
+
+dialog::backdrop{
+ background:#0007;
+}
+
 [hidden]{display:none!important}
-@media(max-width:480px){
-  section{padding:18px 12px}
-  h1{font-size:22px}
-  nav a{font-size:12px}
-  .rejilla{
-    grid-template-columns:repeat(2,1fr)
-  }
+
+@media(max-width:600px){
+ nav a{font-size:12px}
+ nav div{gap:10px}
+ .hero{padding-bottom:45px}
+ .logos{gap:10px}
+ .rejilla{
+  grid-template-columns:repeat(2,1fr);
+ }
+ .panel{padding:20px 15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .adorno{animation:none;display:none}
+ html{scroll-behavior:auto}
 }
 </style>
 </head>
 
 <body>
 
-<header id="inicio">
-
-<img id="logo"
-     src="logo-normal.jpg"
-     alt="Logo C & G">
-
-<h1>C & G Confecciones y Artesanías</h1>
-
-<p>Tradición artesanal desde el
-13 de diciembre de 2018.</p>
-
-<div id="celebracion"></div>
-
-<div id="aniversario" hidden>
-  <span>Celebramos nuestro aniversario</span>
-  <strong id="numero-aniversario"></strong>
-  <p>Gracias por acompañarnos en este camino.</p>
-</div>
-
-</header>
-
 <nav>
-<a href="#inicio">Inicio</a>
+<strong>C & G</strong>
+
+<div>
 <a href="#catalogo">Catálogo</a>
 <a href="#personalizados">Personalizados</a>
-<a href="#promociones">Promociones</a>
-<a href="#novedades">Novedades</a>
-<a href="#mano-de-obra">Mano de obra</a>
-<a href="#historia">Nuestra historia</a>
+<a href="#historia">Historia</a>
 <a href="#contacto">Contacto</a>
+</div>
 </nav>
+
+<header class="hero" id="inicio">
+
+<div id="decoracion"></div>
+
+<div class="hero-contenido">
+
+<div class="logos unico" id="contenedor-logos">
+
+<img id="logo-estacion"
+ src="logo-normal.jpg"
+ alt="Logo de temporada C & G">
+
+<img id="logo-celebracion"
+ alt="Logo de celebración C & G"
+ hidden>
+
+</div>
+
+<h1 id="titulo-temporada">
+Tradición artesanal
+</h1>
+
+<p id="texto-temporada">
+Creaciones hechas con dedicación.
+</p>
+
+<p id="mensaje-celebracion" hidden></p>
+
+<div id="aniversario" hidden>
+
+<span>Celebramos nuestro aniversario</span>
+
+<strong id="numero-aniversario"></strong>
+
+<p>
+Gracias por acompañarnos en este camino.
+</p>
+
+</div>
+
+<a class="boton" href="#catalogo">
+Explorar catálogo
+</a>
+
+</div>
+</header>
 
 <main>
 
 <section class="portada">
-<img src="portada-local.png"
-     alt="Nuestro local C & G">
-<h2>Tradición y trabajo artesanal</h2>
-<p>Creaciones en cuero, elaboradas con dedicación,
-experiencia y amor por nuestro oficio.</p>
-<a class="boton" href="#catalogo">
-Ver nuestros productos
-</a>
-</section>
 
-<section id="temporada">
-<h2>Destacados de temporada</h2>
-<div class="aviso">
-<h3 id="titulo-temporada">
-Nuestras creaciones
-</h3>
-<p id="texto-temporada">
-Descubre nuestros productos artesanales.
-</p>
-<a href="#catalogo" class="boton">
-Explorar catálogo
-</a>
-</div>
+<img src="portada-local.png"
+ alt="Local C & G Confecciones y Artesanías">
+
+<h2>Visita nuestro local</h2>
+
+<p>Plaza Sotomayor, puesto 22, Antofagasta.</p>
+
+<p>Sector Matta con Uribe.</p>
+
 </section>
 
 <section id="catalogo">
+
 <h2>Nuestro catálogo</h2>
 
-<input id="buscador"
-       type="search"
-       placeholder="Buscar productos...">
+<input type="search"
+ id="buscador"
+ placeholder="Buscar productos...">
 
 <div class="rejilla" id="categorias">
 
-<button class="categoria" data-categoria="Sandalias">
-<span>👡</span>Sandalias
+<button class="categoria"
+ data-categoria="Sandalias">
+Sandalias
 </button>
 
-<button class="categoria" data-categoria="Pecheras">
-<span>🧵</span>Pecheras
+<button class="categoria"
+ data-categoria="Carteras">
+Carteras
 </button>
 
-<button class="categoria" data-categoria="Bolsos">
-<span>👜</span>Bolsos
+<button class="categoria"
+ data-categoria="Bolsos">
+Bolsos
 </button>
 
-<button class="categoria" data-categoria="Carteras">
-<span>👛</span>Carteras
+<button class="categoria"
+ data-categoria="Cinturones">
+Cinturones
 </button>
 
-<button class="categoria" data-categoria="Cinturones">
-<span>🤎</span>Cinturones
+<button class="categoria"
+ data-categoria="Billeteras">
+Billeteras
 </button>
 
-<button class="categoria" data-categoria="Billeteras">
-<span>💼</span>Billeteras
+<button class="categoria"
+ data-categoria="Monederos">
+Monederos
 </button>
 
-<button class="categoria" data-categoria="Monederos">
-<span>👝</span>Monederos
+<button class="categoria"
+ data-categoria="Pecheras">
+Pecheras
 </button>
 
-<button class="categoria" data-categoria="Otras artesanías">
-<span>✨</span>Otras artesanías
+<button class="categoria"
+ data-categoria="Otras artesanías">
+Otras artesanías
 </button>
 
 </div>
 
-<p id="sin-resultados" hidden>
-No encontramos categorías con ese nombre.
+<p>
+<button class="boton" id="ver-todos">
+Ver todos los productos
+</button>
 </p>
 
-<div id="productos" class="galeria"></div>
+<div id="productos" class="rejilla"></div>
 
 </section>
 
-<section id="personalizados">
+<section class="panel" id="personalizados">
 
-<h2>Confecciones personalizadas</h2>
+<h2>Tu idea, nuestra creación</h2>
 
-<p class="centro">
-Creamos productos a pedido durante todo el año.
+<p>
+Realizamos confecciones personalizadas
+durante todo el año.
 </p>
 
-<div class="aviso">
-<p>📅 Mínimo 7 días de anticipación.</p>
-<p>🤎 50% de abono al confirmar el pedido.</p>
-<p>📦 50% restante al retirar.</p>
-</div>
+<p>
+Solicítalas con al menos 7 días de anticipación.
+</p>
 
-<div class="centro">
-<button class="boton whatsapp"
-data-whatsapp="Hola C & G, quisiera solicitar una confección personalizada.">
-Solicitar confección
+<p>
+50 % de abono y 50 % restante al retirar.
+</p>
+
+<button class="boton"
+ data-whatsapp="Hola C & G, quisiera consultar por una confección personalizada.">
+Consultar por WhatsApp
 </button>
-</div>
 
 </section>
 
-<section id="promociones">
+<section class="panel" id="destacados">
+
+<h2>Destacados de temporada</h2>
+
+<p id="texto-destacados">
+Descubre nuestras creaciones artesanales.
+</p>
+
+<div class="rejilla"
+ id="productos-destacados"></div>
+
+</section>
+
+<section class="panel" id="promociones">
+
 <h2>Promociones</h2>
-<div id="lista-promociones" class="aviso">
-Aquí publicaremos nuestras próximas promociones.
-</div>
+
+<div class="rejilla"
+ id="lista-promociones"></div>
+
 </section>
 
-<section id="novedades">
+<section class="panel" id="novedades">
+
 <h2>Novedades</h2>
-<div id="lista-novedades" class="aviso">
-Descubre próximamente nuestras nuevas creaciones.
-</div>
+
+<div class="rejilla"
+ id="lista-novedades"></div>
+
 </section>
 
-<section id="mano-de-obra">
+<section class="panel" id="mano-de-obra">
+
 <h2>Nuestra mano de obra artesanal</h2>
 
-<p class="centro">
-Conoce el trabajo y la dedicación que existen
-detrás de cada uno de nuestros productos.
+<p>
+Conoce la dedicación, experiencia y trabajo
+que existen detrás de cada creación.
 </p>
 
-<div class="galeria" id="galeria-artesanal"></div>
-
-<div class="centro">
-<button class="boton" id="ver-artesania">
-Ver proceso artesanal
+<button class="boton" id="ver-proceso">
+Conocer nuestro proceso artesanal
 </button>
+
+<div id="galeria-proceso" hidden>
+
+<br>
+
+<div class="galeria"
+ id="fotos-trabajo"></div>
+
 </div>
 
 </section>
 
-<section id="historia">
+<section class="panel" id="historia">
 
 <h2>Nuestra historia</h2>
-
-<div class="historia">
 
 <p class="frase">
 Un sueño familiar que se convirtió
 en tradición artesanal.
 </p>
+
+<div class="historia">
 
 <p>
 C & G Confecciones y Artesanías nació el
@@ -488,7 +625,9 @@ parte de este camino, que han confiado en nuestro
 trabajo y que nos permiten seguir creciendo.
 </p>
 
-<h2>Nuestro camino</h2>
+<h2 style="text-align:center">
+Nuestro camino
+</h2>
 
 <div class="linea-tiempo">
 
@@ -519,41 +658,35 @@ trabajo y que nos permiten seguir creciendo.
 
 </div>
 
-<div id="fotos-historia" class="galeria"></div>
+<div class="galeria" id="fotos-historia"></div>
 
-<h3 class="centro">C & G Confecciones y Artesanías</h3>
+</div>
+
+<h3>C & G Confecciones y Artesanías</h3>
 
 <p class="frase">
 Desde 2018, creando con nuestras manos
 y creciendo en familia.
 </p>
 
-</div>
 </section>
 
-<section id="contacto">
+<section class="panel" id="contacto">
 
-<h2>Visítanos y contáctanos</h2>
+<h2>Contáctanos</h2>
 
-<p class="centro">📍 Antofagasta, Chile</p>
+<p>Plaza Sotomayor, puesto 22, Antofagasta.</p>
 
-<img src="portada-local.png"
-     alt="Nuestro local"
-     style="width:100%;max-height:350px;
-     object-fit:contain;border-radius:12px">
-
-<div class="centro">
+<p>Sector Matta con Uribe.</p>
 
 <button class="boton whatsapp"
-data-whatsapp="Hola C & G, quisiera información sobre sus productos.">
+ data-whatsapp="Hola C & G, quisiera consultar por sus productos.">
 WhatsApp
 </button>
 
 <button class="boton" id="facebook">
 Facebook
 </button>
-
-</div>
 
 </section>
 
@@ -562,27 +695,31 @@ Facebook
 <footer>
 
 <h3>C & G Confecciones y Artesanías</h3>
+
 <p>Fundado el 13 de diciembre de 2018.</p>
+
+<p id="antiguedad"></p>
+
 <p>Antofagasta, Chile.</p>
 
 <button class="boton" id="administracion">
-🔒 Administración
+Administración privada
 </button>
 
 <p>© <span id="anio"></span> C & G</p>
 
 </footer>
 
-<a href="#contacto"
-   class="whatsapp-flotante"
-   data-whatsapp="Hola C & G, quisiera realizar una consulta.">
-   💬 WhatsApp
-</a>
+<button class="whatsapp-flotante"
+ data-whatsapp="Hola C & G, quisiera realizar una consulta.">
+💬 WhatsApp
+</button>
 
 <dialog id="ventana">
 
 <h3 id="ventana-titulo"></h3>
-<div id="ventana-texto"></div>
+
+<p id="ventana-texto"></p>
 
 <button class="boton" id="cerrar-ventana">
 Cerrar
@@ -591,141 +728,367 @@ Cerrar
 </dialog>
 
 <script>
-/* DATOS COMERCIALES */
+
+/* CONFIGURACIÓN COMERCIAL */
 
 const CONFIG = {
-  whatsapp: "",
-  facebook: ""
+ whatsapp:"",
+ facebook:""
 };
 
 const $ = id => document.getElementById(id);
 
+let productos = [];
+let promociones = [];
+let novedades = [];
+let fotosTrabajo = [];
+let fotosHistoria = [];
+let categoriaActual = "";
+
 function mostrarVentana(titulo,texto){
-  $("ventana-titulo").textContent = titulo;
-  $("ventana-texto").textContent = texto;
-  $("ventana").showModal();
+
+ $("ventana-titulo").textContent = titulo;
+ $("ventana-texto").textContent = texto;
+ $("ventana").showModal();
+
 }
 
 $("cerrar-ventana").onclick = () => {
-  $("ventana").close();
+ $("ventana").close();
 };
-
-$("anio").textContent = new Date().getFullYear();
 
 function abrirWhatsApp(mensaje){
 
-  const numero = CONFIG.whatsapp.replace(/\D/g,"");
+ const numero = CONFIG.whatsapp.replace(/\D/g,"");
 
-  if(!numero){
-    mostrarVentana(
-      "WhatsApp",
-      "Nuestro contacto comercial estará disponible próximamente."
-    );
-    return;
-  }
-
-  const url = "https://wa.me/" + numero
-    + "?text=" + encodeURIComponent(mensaje);
-
-  window.open(url,"_blank","noopener,noreferrer");
-}
-
-document.querySelectorAll("[data-whatsapp]")
-.forEach(boton => {
-
-  boton.addEventListener("click", e => {
-    e.preventDefault();
-    abrirWhatsApp(boton.dataset.whatsapp);
-  });
-
-});
-
-$("buscador").addEventListener("input", e => {
-
-  const normalizar = texto => texto
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"");
-
-  const consulta = normalizar(e.target.value);
-  let cantidad = 0;
-
-  document.querySelectorAll(".categoria")
-  .forEach(categoria => {
-
-    const coincide = normalizar(
-      categoria.dataset.categoria
-    ).includes(consulta);
-
-    categoria.hidden = !coincide;
-
-    if(coincide) cantidad++;
-
-  });
-
-  $("sin-resultados").hidden = cantidad !== 0;
-
-});
-
-document.querySelectorAll(".categoria")
-.forEach(boton => {
-
-  boton.onclick = () => mostrarVentana(
-    boton.dataset.categoria,
-    "Estamos preparando las fotografías de esta categoría. Puedes consultar su disponibilidad en nuestra sección de contacto."
-  );
-
-});
-
-$("facebook").onclick = () => {
-
-  if(CONFIG.facebook){
-    window.open(
-      CONFIG.facebook,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  }else{
-    mostrarVentana(
-      "Facebook",
-      "Nuestra red social estará disponible próximamente."
-    );
-  }
-
-};
-
-$("administracion").onclick = () => {
+ if(!numero){
 
   mostrarVentana(
-    "Administración privada",
-    "El panel de publicación de productos, fotografías, promociones, novedades e historia será habilitado cuando configuremos el acceso privado."
+   "WhatsApp",
+   "Contacto comercial pendiente de configuración."
   );
 
-};
+  return;
 
-$("ver-artesania").onclick = () => {
+ }
 
-  const galeria = $("galeria-artesanal");
+ window.open(
+  "https://wa.me/"+numero+
+  "?text="+encodeURIComponent(mensaje),
+  "_blank",
+  "noopener,noreferrer"
+ );
 
-  if(!galeria.children.length){
-    mostrarVentana(
-      "Nuestra mano de obra",
-      "Próximamente podrás conocer nuestro proceso de elaboración artesanal a través de fotografías reales."
-    );
-  }else{
-    galeria.scrollIntoView({behavior:"smooth"});
-  }
+}
 
-};
+document.addEventListener("click",e=>{
 
-$("logo").addEventListener("error",function(){
-  if(!this.src.endsWith("logo-normal.jpg")){
-    this.src = "logo-normal.jpg";
-  }
+ const boton = e.target.closest("[data-whatsapp]");
+
+ if(boton){
+  e.preventDefault();
+  abrirWhatsApp(boton.dataset.whatsapp);
+ }
+
 });
+
+function normalizar(texto){
+
+ return String(texto||"")
+ .toLowerCase()
+ .normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"");
+
+}
+
+function mostrarProductos(lista,id,mensaje){
+
+ const contenedor = $(id);
+
+ contenedor.replaceChildren();
+
+ if(!lista.length){
+
+  const p = document.createElement("p");
+
+  p.textContent = mensaje;
+  p.style.gridColumn = "1 / -1";
+
+  contenedor.append(p);
+
+  return;
+
+ }
+
+ lista.forEach(producto=>{
+
+  const tarjeta = document.createElement("article");
+
+  tarjeta.className = "producto";
+
+  if(producto.imagen){
+
+   const imagen = document.createElement("img");
+
+   imagen.src = producto.imagen;
+   imagen.alt = producto.nombre || "Producto artesanal";
+   imagen.loading = "lazy";
+
+   tarjeta.append(imagen);
+
+  }
+
+  const nombre = document.createElement("h3");
+
+  nombre.textContent = producto.nombre || "Producto artesanal";
+
+  const descripcion = document.createElement("p");
+
+  descripcion.textContent = producto.descripcion || "";
+
+  const precio = document.createElement("strong");
+
+  precio.textContent =
+   typeof producto.precio === "number"
+   ? new Intl.NumberFormat("es-CL",{
+      style:"currency",
+      currency:"CLP"
+     }).format(producto.precio)
+   : producto.precio || "Consultar precio";
+
+  const boton = document.createElement("button");
+
+  boton.className = "boton";
+  boton.textContent = "Consultar";
+
+  boton.dataset.whatsapp =
+   "Hola C & G, quisiera consultar por "+
+   nombre.textContent;
+
+  tarjeta.append(
+   nombre,
+   descripcion,
+   precio,
+   document.createElement("br"),
+   boton
+  );
+
+  contenedor.append(tarjeta);
+
+ });
+
+}
+
+function filtrar(){
+
+ const consulta = normalizar($("buscador").value);
+
+ const lista = productos.filter(p=>{
+
+  const coincideCategoria =
+   !categoriaActual ||
+   p.categoria===categoriaActual;
+
+  const texto = normalizar(
+   (p.nombre||"")+" "+
+   (p.descripcion||"")+" "+
+   (p.categoria||"")
+  );
+
+  return coincideCategoria &&
+   texto.includes(consulta);
+
+ });
+
+ mostrarProductos(
+  lista,
+  "productos",
+  productos.length
+  ? "No encontramos productos con esos criterios."
+  : "Próximamente podrás explorar los productos con sus fotografías y precios."
+ );
+
+}
+
+document.querySelectorAll(".categoria")
+.forEach(boton=>{
+
+ boton.onclick = ()=>{
+
+  categoriaActual = boton.dataset.categoria;
+
+  document.querySelectorAll(".categoria")
+  .forEach(b=>b.classList.remove("activa"));
+
+  boton.classList.add("activa");
+
+  filtrar();
+
+ };
+
+});
+
+$("ver-todos").onclick = ()=>{
+
+ categoriaActual = "";
+ $("buscador").value = "";
+
+ document.querySelectorAll(".categoria")
+ .forEach(b=>b.classList.remove("activa"));
+
+ filtrar();
+
+};
+
+$("buscador").oninput = filtrar;
+
+function mostrarGaleria(lista,id){
+
+ const contenedor = $(id);
+
+ contenedor.replaceChildren();
+
+ if(!lista.length && id==="fotos-trabajo"){
+
+  contenedor.textContent =
+   "Próximamente, fotografías de nuestro proceso artesanal.";
+
+  return;
+
+ }
+
+ lista.forEach(item=>{
+
+  const figura = document.createElement("figure");
+
+  const imagen = document.createElement("img");
+
+  imagen.src = item.imagen;
+  imagen.alt = item.descripcion || "C & G";
+  imagen.loading = "lazy";
+
+  const texto = document.createElement("figcaption");
+
+  texto.textContent = item.descripcion || "";
+
+  figura.append(imagen,texto);
+  contenedor.append(figura);
+
+ });
+
+}
+
+$("ver-proceso").onclick = ()=>{
+
+ $("galeria-proceso").hidden =
+  !$("galeria-proceso").hidden;
+
+};
+
+$("facebook").onclick = ()=>{
+
+ if(CONFIG.facebook){
+
+  window.open(
+   CONFIG.facebook,
+   "_blank",
+   "noopener,noreferrer"
+  );
+
+ }else{
+
+  mostrarVentana(
+   "Facebook",
+   "Red social pendiente de configuración."
+  );
+
+ }
+
+};
+
+$("administracion").onclick = ()=>{
+
+ mostrarVentana(
+  "Administración privada",
+  "El acceso para publicar productos y fotografías será habilitado al conectar la base de datos."
+ );
+
+};
+
+function actualizarDestacados(categorias){
+
+ mostrarProductos(
+  productos.filter(p=>categorias.includes(p.categoria)),
+  "productos-destacados",
+  "Próximamente, nuestras creaciones destacadas."
+ );
+
+}
+
+async function cargarContenido(){
+
+ try{
+
+  const respuesta = await fetch(
+   "./contenido.json",
+   {cache:"no-store"}
+  );
+
+  if(respuesta.ok){
+
+   const datos = await respuesta.json();
+
+   productos = Array.isArray(datos.productos)
+    ? datos.productos : [];
+
+   promociones = Array.isArray(datos.promociones)
+    ? datos.promociones : [];
+
+   novedades = Array.isArray(datos.novedades)
+    ? datos.novedades : [];
+
+   fotosTrabajo = Array.isArray(datos.manoDeObra)
+    ? datos.manoDeObra : [];
+
+   fotosHistoria = Array.isArray(datos.historia)
+    ? datos.historia : [];
+
+  }
+
+ }catch(error){
+
+  console.warn("Contenido aún no disponible.");
+
+ }
+
+ filtrar();
+
+ mostrarProductos(
+  promociones,
+  "lista-promociones",
+  "Próximamente, nuevas promociones."
+ );
+
+ mostrarProductos(
+  novedades,
+  "lista-novedades",
+  "Próximamente, nuevas creaciones."
+ );
+
+ mostrarGaleria(fotosTrabajo,"fotos-trabajo");
+ mostrarGaleria(fotosHistoria,"fotos-historia");
+
+ if(window.actualizarTemporadaCG){
+  window.actualizarTemporadaCG();
+ }
+
+}
+
+cargarContenido();
+
 </script>
 
-<script src="temporadas.js" defer></script>
+<script src="temporadas.js?v=4" defer></script>
 
 </body>
 </html>
