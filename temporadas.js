@@ -3,311 +3,659 @@
 
 "use strict";
 
-const temas = {
+/* =================================
+   LOGOS ORIGINALES Y ESTACIONES
+================================= */
 
-  normal:{
-    logo:"logo-normal.jpg",
-    titulo:"Tradición artesanal",
-    mensaje:"",
-    texto:"Creaciones artesanales durante todo el año.",
-    color:"#d6ac78"
-  },
+const estaciones = {
 
-  verano:{
-    logo:"logo-verano.png",
-    titulo:"Colección de verano",
-    mensaje:"☀️ Disfrutemos el verano",
-    texto:"Sandalias, bolsos y accesorios artesanales.",
-    color:"#efc47f"
-  },
+ primavera:{
 
-  otono:{
-    logo:"logo-otono.png",
-    titulo:"Colección de otoño",
-    mensaje:"🍂 Bienvenido otoño",
-    texto:"Descubre nuestras creaciones en cuero.",
-    color:"#d49351"
-  },
+  logo:"logo-primavera.png",
 
-  invierno:{
-    logo:"logo-invierno.png",
-    titulo:"Colección de invierno",
-    mensaje:"❄️ Bienvenido invierno",
-    texto:"Creaciones artesanales para esta temporada.",
-    color:"#c5d8e9"
-  },
+  titulo:"Florece la artesanía",
 
-  primavera:{
-    logo:"logo-primavera.png",
-    titulo:"Colección de primavera",
-    mensaje:"🌸 Bienvenida primavera",
-    texto:"Nuevos colores y creaciones artesanales.",
-    color:"#ebc8a0"
-  },
+  texto:"Una temporada llena de color y creatividad.",
 
-  navidad:{
-    logo:"logo-navidad.png",
-    titulo:"Especial de Navidad",
-    mensaje:"🎄 Feliz Navidad",
-    texto:"Regalos artesanales para compartir en familia.",
-    color:"#e4be82"
-  },
+  fondo:"#f7e9e7",
+  suave:"#dce9c4",
+  panel:"#fffaf8",
+  tituloColor:"#8d5d55",
+  boton:"#8d5d55",
+  menu:"#443138",
+  borde:"#e5cfc0",
 
-  anoNuevo:{
-    logo:"logo-ano-nuevo.png",
-    titulo:"Especial de Año Nuevo",
-    mensaje:"✨ Feliz Año Nuevo",
-    texto:"Gracias por acompañarnos un año más.",
-    color:"#ffdc91"
-  },
+  adornos:["🌸","🌼","🦋","🌷"],
 
-  sanValentin:{
-    logo:"logo-san-valentin.png",
-    titulo:"Especial de San Valentín",
-    mensaje:"💝 Feliz San Valentín",
-    texto:"Detalles artesanales para regalar con cariño.",
-    color:"#eda8ab"
-  },
+  categorias:[
+   "Sandalias","Carteras","Bolsos"
+  ]
 
-  madre:{
-    logo:"logo-dia-madre.png",
-    titulo:"Especial Día de la Madre",
-    mensaje:"🌷 Feliz Día de la Madre",
-    texto:"Regalos especiales elaborados con dedicación.",
-    color:"#e7b2c5"
-  },
+ },
 
-  padre:{
-    logo:"logo-dia-padre.png",
-    titulo:"Especial Día del Padre",
-    mensaje:"🤎 Feliz Día del Padre",
-    texto:"Billeteras, cinturones y regalos artesanales.",
-    color:"#c7b095"
-  },
+ verano:{
 
-  fiestasPatrias:{
-    logo:"logo-fiestas-patrias.png",
-    titulo:"Especial Fiestas Patrias",
-    mensaje:"🇨🇱 Felices Fiestas Patrias",
-    texto:"Celebremos nuestras tradiciones chilenas.",
-    color:"#f0c7a0"
-  },
+  logo:"logo-verano.png",
 
-  halloween:{
-    logo:"logo-halloween.png",
-    titulo:"Especial Halloween",
-    mensaje:"🎃 Feliz Halloween",
-    texto:"Descubre nuestras creaciones de temporada.",
-    color:"#f4a35c"
-  },
+  titulo:"Un verano artesanal",
 
-  aniversario:{
-    logo:"logo-normal.jpg",
-    titulo:"Nuestro aniversario",
-    mensaje:"🎉 Celebramos nuestra historia",
-    texto:"Desde 2018, creando con nuestras manos y creciendo en familia.",
-    color:"#ffda87"
-  }
+  texto:"Disfruta el sol con nuestras creaciones.",
+
+  fondo:"#fff1d9",
+  suave:"#d6efec",
+  panel:"#fffaf0",
+  tituloColor:"#92633e",
+  boton:"#a8794e",
+  menu:"#694a36",
+  borde:"#e6d2b0",
+
+  adornos:["☀️","🐚","🌴","🌊"],
+
+  categorias:[
+   "Sandalias","Bolsos","Carteras"
+  ]
+
+ },
+
+ otono:{
+
+  logo:"logo-otono.png",
+
+  titulo:"La calidez del otoño",
+
+  texto:"Tradición artesanal en cada detalle.",
+
+  fondo:"#f4e4d4",
+  suave:"#ead1aa",
+  panel:"#fff8ef",
+  tituloColor:"#95613e",
+  boton:"#a6754e",
+  menu:"#634735",
+  borde:"#dfc3a7",
+
+  adornos:["🍂","🍁","🍃"],
+
+  categorias:[
+   "Carteras","Billeteras","Cinturones"
+  ]
+
+ },
+
+ invierno:{
+
+  logo:"logo-invierno.png",
+
+  titulo:"La calidez de lo artesanal",
+
+  texto:"Creaciones que acompañan cada temporada.",
+
+  fondo:"#edf1f5",
+  suave:"#d5e1e9",
+  panel:"#fafcff",
+  tituloColor:"#626d82",
+  boton:"#78859b",
+  menu:"#495364",
+  borde:"#d2dce5",
+
+  adornos:["❄️","🤍","✨"],
+
+  categorias:[
+   "Pecheras","Cinturones","Bolsos"
+  ]
+
+ }
 
 };
 
+/* =================================
+   CELEBRACIONES INDEPENDIENTES
+================================= */
+
+const celebraciones = {
+
+ navidad:{
+
+  logo:"logo-navidad.png",
+
+  mensaje:"Una Navidad llena de tradición artesanal.",
+
+  adornos:["🎄","⭐","🎁","❄️"]
+
+ },
+
+ anoNuevo:{
+
+  logo:"logo-ano-nuevo.png",
+
+  mensaje:"¡Feliz Año Nuevo!",
+
+  adornos:["✨","🎉","⭐"]
+
+ },
+
+ sanValentin:{
+
+  logo:"logo-san-valentin.png",
+
+  mensaje:"Detalles artesanales hechos con cariño.",
+
+  adornos:["💗","🌹","💕"]
+
+ },
+
+ madre:{
+
+  logo:"logo-dia-madre.png",
+
+  mensaje:"Un regalo especial para mamá.",
+
+  adornos:["🌷","💐","💗"]
+
+ },
+
+ padre:{
+
+  logo:"logo-dia-padre.png",
+
+  mensaje:"Creaciones especiales para papá.",
+
+  adornos:["🤎","⭐","✨"]
+
+ },
+
+ fiestasPatrias:{
+
+  logo:"logo-fiestas-patrias.png",
+
+  mensaje:"¡Felices Fiestas Patrias!",
+
+  adornos:["🇨🇱","⭐","🎉"]
+
+ },
+
+ halloween:{
+
+  logo:"logo-halloween.png",
+
+  mensaje:"Una temporada llena de creatividad.",
+
+  adornos:["🎃","🍂","👻"]
+
+ },
+
+ aniversario:{
+
+  logo:"logo-normal.jpg",
+
+  mensaje:"Celebramos nuestra historia familiar.",
+
+  adornos:["🎉","✨","🤎","⭐"]
+
+ }
+
+};
+
+/* =================================
+   FECHA OFICIAL DE CHILE
+================================= */
+
 function fechaChile(){
 
-  const partes = new Intl.DateTimeFormat(
-    "es-CL",{
-      timeZone:"America/Santiago",
-      year:"numeric",
-      month:"numeric",
-      day:"numeric"
-    }
-  ).formatToParts(new Date());
+ const partes = new Intl.DateTimeFormat(
+  "es-CL",{
+   timeZone:"America/Santiago",
+   year:"numeric",
+   month:"numeric",
+   day:"numeric"
+  }
+ ).formatToParts(new Date());
 
-  const obtener = tipo =>
-    Number(partes.find(p => p.type === tipo).value);
+ const obtener = tipo =>
+  Number(partes.find(p=>p.type===tipo).value);
 
-  return {
-    anio:obtener("year"),
-    mes:obtener("month"),
-    dia:obtener("day")
-  };
+ return {
+
+  anio:obtener("year"),
+  mes:obtener("month"),
+  dia:obtener("day")
+
+ };
 
 }
+
+/* =================================
+   ESTACIONES EN CHILE
+================================= */
+
+function obtenerEstacion(fecha){
+
+ const {mes,dia} = fecha;
+
+ if(
+  (mes===12 && dia>=21) ||
+  mes===1 ||
+  mes===2
+ ){
+
+  return "verano";
+
+ }
+
+ if(mes>=3 && mes<=5){
+
+  return "otono";
+
+ }
+
+ if(mes>=6 && mes<=8){
+
+  return "invierno";
+
+ }
+
+ return "primavera";
+
+}
+
+/* =================================
+   CELEBRACIONES ANUALES
+================================= */
 
 function domingoDelMes(anio,mes,numero){
 
-  const primero = new Date(
-    Date.UTC(anio,mes-1,1)
-  ).getUTCDay();
+ const primero = new Date(
+  Date.UTC(anio,mes-1,1)
+ ).getUTCDay();
 
-  return 1 + ((7-primero)%7)
-    + ((numero-1)*7);
-
-}
-
-function elegirTema(){
-
-  const {anio,mes,dia} = fechaChile();
-
-  const fecha = mes*100 + dia;
-
-  const diaMadre = domingoDelMes(anio,5,2);
-  const diaPadre = domingoDelMes(anio,6,3);
-
-  /* CELEBRACIONES PRIORITARIAS */
-
-  if(mes===12 && dia===13){
-    return "aniversario";
-  }
-
-  /* Año Nuevo: 30 diciembre al 2 enero */
-
-  if(fecha>=1230 || fecha<=102){
-    return "anoNuevo";
-  }
-
-  /* Navidad: 1 al 24 diciembre */
-
-  if(mes===12 && dia<=24){
-    return "navidad";
-  }
-
-  /* Logo normal: 25 al 29 diciembre */
-
-  if(mes===12 && dia>=25 && dia<=29){
-    return "normal";
-  }
-
-  /* San Valentín */
-
-  if(mes===2 && dia>=7 && dia<=14){
-    return "sanValentin";
-  }
-
-  /* Día de la Madre */
-
-  if(mes===5 &&
-     dia>=diaMadre-6 &&
-     dia<=diaMadre){
-    return "madre";
-  }
-
-  /* Día del Padre */
-
-  if(mes===6 &&
-     dia>=diaPadre-6 &&
-     dia<=diaPadre){
-    return "padre";
-  }
-
-  /* Fiestas Patrias */
-
-  if(mes===9 && dia>=1 && dia<=19){
-    return "fiestasPatrias";
-  }
-
-  /* Halloween */
-
-  if(mes===10 && dia>=25){
-    return "halloween";
-  }
-
-  /* ESTACIONES DEL AÑO */
-
-  if(mes===12 || mes===1 || mes===2){
-    return "verano";
-  }
-
-  if(mes>=3 && mes<=5){
-    return "otono";
-  }
-
-  if(mes>=6 && mes<=8){
-    return "invierno";
-  }
-
-  if(mes>=9 && mes<=11){
-    return "primavera";
-  }
-
-  return "normal";
+ return 1 + ((7-primero)%7)
+  + ((numero-1)*7);
 
 }
 
-function actualizarTema(){
+function obtenerCelebracion(fecha){
 
-  const clave = elegirTema();
-  const tema = temas[clave];
+ const {anio,mes,dia} = fecha;
 
-  const logo = document.getElementById("logo");
+ const diaMadre = domingoDelMes(anio,5,2);
+ const diaPadre = domingoDelMes(anio,6,3);
 
-  if(logo &&
-     logo.getAttribute("src")!==tema.logo){
-    logo.src = tema.logo;
-  }
+ /* ANIVERSARIO C & G */
 
-  document.documentElement.style.setProperty(
-    "--dorado",tema.color
+ if(mes===12 && dia===13){
+
+  return "aniversario";
+
+ }
+
+ /* AÑO NUEVO */
+
+ if(
+  (mes===12 && dia>=30) ||
+  (mes===1 && dia<=2)
+ ){
+
+  return "anoNuevo";
+
+ }
+
+ /* NAVIDAD */
+
+ if(mes===12 && dia<=24){
+
+  return "navidad";
+
+ }
+
+ /* 25 AL 29: SIN CELEBRACIÓN */
+
+ if(mes===12 && dia>=25 && dia<=29){
+
+  return null;
+
+ }
+
+ /* SAN VALENTÍN */
+
+ if(mes===2 && dia>=7 && dia<=14){
+
+  return "sanValentin";
+
+ }
+
+ /* DÍA DE LA MADRE */
+
+ if(
+  mes===5 &&
+  dia>=diaMadre-6 &&
+  dia<=diaMadre
+ ){
+
+  return "madre";
+
+ }
+
+ /* DÍA DEL PADRE */
+
+ if(
+  mes===6 &&
+  dia>=diaPadre-6 &&
+  dia<=diaPadre
+ ){
+
+  return "padre";
+
+ }
+
+ /* FIESTAS PATRIAS */
+
+ if(mes===9 && dia<=19){
+
+  return "fiestasPatrias";
+
+ }
+
+ /* HALLOWEEN */
+
+ if(mes===10 && dia>=25){
+
+  return "halloween";
+
+ }
+
+ return null;
+
+}
+
+/* =================================
+   ADORNOS ANIMADOS
+================================= */
+
+let decoracionActual = "";
+
+function crearAdornos(adornos,clave){
+
+ if(decoracionActual===clave){
+
+  return;
+
+ }
+
+ decoracionActual = clave;
+
+ const contenedor =
+  document.getElementById("decoracion");
+
+ if(!contenedor) return;
+
+ contenedor.replaceChildren();
+
+ for(let i=0;i<20;i++){
+
+  const adorno =
+   document.createElement("span");
+
+  adorno.className = "adorno";
+
+  adorno.textContent =
+   adornos[i%adornos.length];
+
+  adorno.style.left =
+   Math.random()*100+"%";
+
+  adorno.style.animationDuration =
+   (12+Math.random()*12)+"s";
+
+  adorno.style.animationDelay =
+   (-Math.random()*24)+"s";
+
+  adorno.style.opacity =
+   0.45+Math.random()*0.4;
+
+  contenedor.append(adorno);
+
+ }
+
+}
+
+/* =================================
+   CARGA SEGURA DE LOGOS
+================================= */
+
+function cargarLogo(elemento,archivo){
+
+ if(!elemento) return;
+
+ if(elemento.dataset.archivo===archivo){
+
+  return;
+
+ }
+
+ elemento.dataset.archivo = archivo;
+
+ elemento.onerror = function(){
+
+  this.onerror = null;
+
+  this.src = "logo-normal.jpg";
+
+ };
+
+ elemento.src = archivo;
+
+}
+
+/* =================================
+   ACTUALIZAR TODA LA TEMPORADA
+================================= */
+
+function actualizarTemporada(){
+
+ const fecha = fechaChile();
+
+ const nombreEstacion =
+  obtenerEstacion(fecha);
+
+ const nombreCelebracion =
+  obtenerCelebracion(fecha);
+
+ const estacion =
+  estaciones[nombreEstacion];
+
+ const celebracion =
+  nombreCelebracion
+  ? celebraciones[nombreCelebracion]
+  : null;
+
+ const raiz = document.documentElement;
+
+ raiz.style.setProperty(
+  "--fondo",estacion.fondo
+ );
+
+ raiz.style.setProperty(
+  "--suave",estacion.suave
+ );
+
+ raiz.style.setProperty(
+  "--panel",estacion.panel
+ );
+
+ raiz.style.setProperty(
+  "--titulo",estacion.tituloColor
+ );
+
+ raiz.style.setProperty(
+  "--boton",estacion.boton
+ );
+
+ raiz.style.setProperty(
+  "--menu",estacion.menu
+ );
+
+ raiz.style.setProperty(
+  "--borde",estacion.borde
+ );
+
+ /* PRIMER LOGO: ESTACIÓN */
+
+ const logoEstacion =
+  document.getElementById("logo-estacion");
+
+ cargarLogo(
+  logoEstacion,
+  estacion.logo
+ );
+
+ /* SEGUNDO LOGO: CELEBRACIÓN */
+
+ const logoCelebracion =
+  document.getElementById("logo-celebracion");
+
+ const contenedorLogos =
+  document.getElementById("contenedor-logos");
+
+ if(celebracion){
+
+  cargarLogo(
+   logoCelebracion,
+   celebracion.logo
   );
 
-  document.body.dataset.tema = clave;
+  logoCelebracion.hidden = false;
 
-  const actualizar = (id,valor) => {
-    const elemento = document.getElementById(id);
-    if(elemento) elemento.textContent = valor;
-  };
+  contenedorLogos.classList.remove("unico");
 
-  actualizar("celebracion",tema.mensaje);
+ }else{
 
-  actualizar("titulo-temporada",tema.titulo);
+  logoCelebracion.hidden = true;
 
-  actualizar("texto-temporada",tema.texto);
+  contenedorLogos.classList.add("unico");
 
-  const aniversario =
-    document.getElementById("aniversario");
+ }
 
-  if(aniversario){
+ /* TEXTOS */
 
-    aniversario.hidden = clave!=="aniversario";
+ document.getElementById(
+  "titulo-temporada"
+ ).textContent = estacion.titulo;
 
-    if(clave==="aniversario"){
+ document.getElementById(
+  "texto-temporada"
+ ).textContent = estacion.texto;
 
-      const anos = fechaChile().anio-2018;
+ const mensaje = document.getElementById(
+  "mensaje-celebracion"
+ );
 
-      actualizar(
-        "numero-aniversario",
-        anos + " años"
-      );
+ mensaje.hidden = !celebracion;
 
-    }
+ mensaje.textContent =
+  celebracion ? celebracion.mensaje : "";
 
-  }
+ /* ANIVERSARIO AUTOMÁTICO */
+
+ const aniversario =
+  document.getElementById("aniversario");
+
+ aniversario.hidden =
+  nombreCelebracion!=="aniversario";
+
+ const anos = fecha.anio-2018;
+
+ document.getElementById(
+  "numero-aniversario"
+ ).textContent = anos+" años";
+
+ let antiguedad = anos;
+
+ if(
+  fecha.mes<12 ||
+  (fecha.mes===12 && fecha.dia<13)
+ ){
+
+  antiguedad--;
+
+ }
+
+ document.getElementById(
+  "antiguedad"
+ ).textContent =
+  antiguedad+" años de tradición artesanal.";
+
+ document.getElementById(
+  "anio"
+ ).textContent = fecha.anio;
+
+ /* ADORNOS DE ESTACIÓN Y CELEBRACIÓN */
+
+ const adornos = celebracion
+  ? [...estacion.adornos,...celebracion.adornos]
+  : estacion.adornos;
+
+ crearAdornos(
+  adornos,
+  nombreEstacion+"-"+nombreCelebracion
+ );
+
+ /* PRODUCTOS DESTACADOS */
+
+ document.getElementById(
+  "texto-destacados"
+ ).textContent =
+  estacion.categorias.join(" · ");
+
+ if(typeof actualizarDestacados==="function"){
+
+  actualizarDestacados(
+   estacion.categorias
+  );
+
+ }
 
 }
+
+/* =================================
+   FUNCIONAMIENTO AUTOMÁTICO
+================================= */
+
+window.actualizarTemporadaCG =
+ actualizarTemporada;
 
 function iniciar(){
 
-  actualizarTema();
+ actualizarTemporada();
 
-  /* Revisión automática cada minuto */
+ setInterval(
+  actualizarTemporada,
+  60000
+ );
 
-  setInterval(actualizarTema,60000);
+ document.addEventListener(
+  "visibilitychange",()=>{
 
-  document.addEventListener(
-    "visibilitychange",()=>{
-      if(!document.hidden) actualizarTema();
-    }
-  );
+   if(!document.hidden){
+
+    actualizarTemporada();
+
+   }
+
+  }
+ );
 
 }
 
 if(document.readyState==="loading"){
 
-  document.addEventListener(
-    "DOMContentLoaded",iniciar
-  );
+ document.addEventListener(
+  "DOMContentLoaded",
+  iniciar
+ );
 
 }else{
-  iniciar();
+
+ iniciar();
+
 }
 
 })();
