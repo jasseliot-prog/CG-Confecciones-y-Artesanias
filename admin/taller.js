@@ -628,3 +628,4 @@ console.error("Error al cargar el taller", error);
 }
 })();
 })();
+
