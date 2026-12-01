@@ -117,68 +117,10 @@ input,select,textarea{background:#fffdf8;color:#4e290f;border-color:#d2af89}
 <script src="temporadas.js?v=4" defer></script>
 <script>
 window.tallerInicio = setTimeout(function(){
- const e=document.getElementById("estadoLogin");
- if(e && !window.tallerScriptEjecutado) e.textContent="El código del taller no se cargó completo. Revisa que el archivo termine en </"+"html>.";
-},8000);
+ const e = document.getElementById("estadoLogin");
+ if(e && !window.tallerScriptEjecutado) e.textContent = "No se pudo cargar taller.js. Comprueba que esté en la carpeta admin.";
+}, 8000);
 </script>
-<script>
-(function(){
-window.tallerScriptEjecutado=true;
-clearTimeout(window.tallerInicio);
-const formulario = document.getElementById("formLogin");
-const entrada = document.getElementById("entrar");
-const estado = document.getElementById("estadoLogin");
-formulario.addEventListener("submit", e => e.preventDefault());
-const avisoInicial = setTimeout(() => { estado.textContent = "La conexión está tardando. Comprueba Internet y actualiza la página si no avanza."; }, 15000);
-(async function iniciarTaller(){
-try {
-const {db,auth} = await import(new URL("js/firebase.js", document.baseURI).href);
-const {signInWithEmailAndPassword,onAuthStateChanged,signOut} = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
-const {collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,serverTimestamp} = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
-const WORKER="https://cg-fotografias.jasse-liot.workers.dev/";
-const ADMIN=new Set(["oygQ4j4pciYeQv9d3XhWyv5FjFz2","dZk65AZx6vbFa51DKsoDqc5fUoH3"]);
-const CATEGORIAS=[["Sandalias"], ["Cinturones"], ["Carteras"], ["Bolsos"], ["Billeteras"], ["Monederos"], ["Pecheras"], ["Otras artesanías"], ["Mano de obra"]];
-const NOMBRES={Sandalias:"Chalas",Cinturones:"Correas"};
-const PORTADAS={
-"Sandalias":
-"data:image/webp;base64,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
+<script src="admin/taller.js?v=5" defer onerror="document.getElementById('estadoLogin').textContent='No se pudo descargar taller.js. Comprueba que esté en la carpeta admin.';"></script>
+</body>
+</html>
