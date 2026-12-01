@@ -616,3 +616,15 @@ onAuthStateChanged(auth,usuario=>{
  pendientes=[];renderPendientes();
  if(usuario&&ADMIN.has(usuario.uid))escuchaPendientes=onSnapshot(pendientesRef,s=>{pendientes=s.docs.map(d=>({...d.data(),id:d.id}));renderPendientes();},err=>mensaje("No se pudieron cargar los pendientes: "+err.code));
 });
+
+clearTimeout(avisoInicial);
+entrada.disabled = false;
+if(!auth.currentUser) estado.textContent = "Ingresa tu correo y contraseña.";
+} catch(error) {
+clearTimeout(avisoInicial);
+entrada.disabled = true;
+estado.textContent = "No se pudo cargar el taller: " + (error.code || error.name || "error") + ". " + (error.message || "");
+console.error("Error al cargar el taller", error);
+}
+})();
+})();
