@@ -62,7 +62,16 @@ document.getElementById("correo").value.trim(),
 document.getElementById("clave").value
 );
 
+formulario.hidden = true;
 estado.textContent = "Inicio de sesión correcto";
+
+estado.insertAdjacentHTML("afterend", `
+<section id="panel">
+<h2>Bienvenida a Mi Taller</h2>
+<p>C & G Confecciones y Artesanías</p>
+<p>Creaciones con historia</p>
+</section>
+`);
 
 } catch(error) {
 
