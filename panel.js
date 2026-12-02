@@ -1,5 +1,10 @@
 (function () {
 
+const estilo = document.createElement("link");
+estilo.rel = "stylesheet";
+estilo.href = "./panel.css";
+document.head.appendChild(estilo);
+
 const categorias = [
   "Chalas",
   "Correas",
