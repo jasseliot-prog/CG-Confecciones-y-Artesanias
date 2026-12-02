@@ -4,6 +4,20 @@
   const WORKER =
     "https://cg-fotografias.jasse-liot.workers.dev/";
 
+  const CATEGORIAS_WORKER = {
+    "Sandalias": "Cuero",
+    "Chalas": "Cuero",
+    "Cinturones": "Cuero",
+    "Correas": "Cuero",
+    "Carteras": "Cuero",
+    "Bolsos": "Cuero",
+    "Billeteras": "Cuero",
+    "Monederos": "Cuero",
+    "Pecheras": "Cuero",
+    "Otras artesanías": "Artesanías",
+    "Mano de obra": "Mano de obra"
+  };
+
   let ocupado = false;
 
   function abrir(categoria, servicios) {
@@ -112,6 +126,7 @@
     cancelar.style.color = "#69462f";
 
     function limpiarVistas() {
+
       miniaturas.forEach(url => {
         URL.revokeObjectURL(url);
       });
@@ -135,6 +150,7 @@
       archivos.forEach(archivo => {
 
         const url = URL.createObjectURL(archivo);
+
         miniaturas.push(url);
 
         const imagen = document.createElement("img");
@@ -160,6 +176,7 @@
         " fotografías válidas seleccionadas.";
 
       if (archivos.length !== entrada.files.length) {
+
         estado.textContent +=
           " Algunas fotos superan 5 MB o tienen un formato no admitido.";
       }
@@ -172,7 +189,20 @@
       const usuario = auth.currentUser;
 
       if (!usuario) {
+
         estado.textContent = "Debes iniciar sesión.";
+
+        return;
+      }
+
+      const categoriaWorker =
+        CATEGORIAS_WORKER[categoria];
+
+      if (!categoriaWorker) {
+
+        estado.textContent =
+          "Categoría no reconocida: " + categoria;
+
         return;
       }
 
@@ -194,16 +224,24 @@
           const datos = new FormData();
 
           datos.append("file", archivos[i]);
-          datos.append("categoria", categoria);
+
+          datos.append(
+            "categoria",
+            categoriaWorker
+          );
 
           const token = await usuario.getIdToken();
 
           const respuesta = await fetch(WORKER, {
+
             method: "POST",
+
             headers: {
               Authorization: "Bearer " + token
             },
+
             body: datos
+
           });
 
           const resultado = await respuesta.json();
@@ -214,6 +252,7 @@
             typeof resultado.foto !== "string" ||
             !resultado.foto.startsWith("https://")
           ) {
+
             throw new Error(
               resultado.error || "Error al subir foto."
             );
@@ -223,11 +262,14 @@
         }
 
         if (auth.currentUser?.uid !== usuario.uid) {
+
           throw new Error("La sesión cambió.");
         }
 
         await addDoc(
+
           collection(db, "pendientes"),
+
           {
             categoria: categoria,
             nombre: "",
@@ -248,6 +290,7 @@
             creado: serverTimestamp(),
             actualizado: serverTimestamp()
           }
+
         );
 
         ventana.close();
@@ -273,16 +316,23 @@
     };
 
     cancelar.onclick = function () {
+
       if (!ocupado) ventana.close();
+
     };
 
     ventana.addEventListener("cancel", e => {
+
       if (ocupado) e.preventDefault();
+
     });
 
     ventana.addEventListener("close", () => {
+
       limpiarVistas();
+
       ventana.remove();
+
     });
 
     ventana.showModal();
