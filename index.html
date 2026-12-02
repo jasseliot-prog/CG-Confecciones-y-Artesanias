@@ -753,7 +753,14 @@ Cerrar
 </button>
 
 </dialog>
-<script>
+<script type="module">
+
+import { db } from "./js/firebase.js";
+
+import {
+ collection,
+ onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 /* =================================
    CONTACTOS COMERCIALES
@@ -916,23 +923,23 @@ function mostrarProductos(lista,id,mensaje){
  lista.forEach(producto=>{
 
   const tarjeta =
-   document.createElement("article");
+    document.createElement("article");
 
   tarjeta.className = "producto";
 
-  if(producto.imagen){
+  if(producto.foto || producto.fotos?.[0] || producto.imagen){
 
-   const imagen =
-    document.createElement("img");
+    const imagen =
+      document.createElement("img");
 
-   imagen.src = producto.imagen;
+    imagen.src = producto.foto || producto.fotos?.[0] || producto.imagen;
 
-   imagen.alt =
-    producto.nombre || "Producto artesanal";
+    imagen.alt =
+      producto.nombre || "Producto artesanal";
 
-   imagen.loading = "lazy";
+    imagen.loading = "lazy";
 
-   tarjeta.append(imagen);
+    tarjeta.append(imagen);
 
   }
 
