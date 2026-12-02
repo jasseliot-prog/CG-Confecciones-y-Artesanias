@@ -1,73 +1,170 @@
+
 (function () {
+  "use strict";
 
-const estilo = document.createElement("link");
-estilo.rel = "stylesheet";
-estilo.href = "./panel.css";
-document.head.appendChild(estilo);
+  const base = new URL(
+    "./", document.currentScript.src
+  );
 
-const categorias = [
-  "Chalas",
-  "Correas",
-  "Carteras",
-  "Bolsos",
-  "Billeteras",
-  "Monederos",
-  "Pecheras",
-  "Otras artesanías",
-  "Mano de obra"
-];
+  let cargando = false;
 
-function cargarPanel() {
+  async function cargarPanel() {
 
-  const panel = document.getElementById("panel");
+    const panel =
+      document.getElementById("panel");
 
-  if (!panel) return;
+    if (!panel || cargando) return;
 
-  if (document.getElementById("categorias")) return;
+    if (
+      document.getElementById("categorias")
+    ) return;
 
-  const seccion = document.createElement("section");
-  seccion.id = "categorias";
+    cargando = true;
 
-  const titulo = document.createElement("h2");
-  titulo.textContent = "Mis creaciones";
+    const seccion =
+      document.createElement("section");
 
-  seccion.appendChild(titulo);
+    seccion.id = "categorias";
 
-  const lista = document.createElement("div");
-  lista.className = "lista-categorias";
+    const titulo =
+      document.createElement("h2");
 
-  const detalle = document.createElement("section");
-  detalle.id = "detalleCategoria";
+    titulo.textContent = "Mis creaciones";
 
-  categorias.forEach(nombre => {
+    const tarjetas =
+      document.createElement("div");
 
-    const boton = document.createElement("button");
+    tarjetas.id = "cg-contenedor";
 
-    boton.textContent = nombre;
-    boton.className = "categoria";
-    boton.type = "button";
+    const estado =
+      document.createElement("p");
 
-    boton.onclick = () => {
-      detalle.textContent = "Categoría: " + nombre;
-    };
+    estado.textContent =
+      "Cargando categorías...";
 
-    lista.appendChild(boton);
+    seccion.append(
+      titulo, estado, tarjetas
+    );
 
+    panel.appendChild(seccion);
+
+    try {
+
+      const { auth, db } = await import(
+        new URL("js/firebase.js", base).href
+      );
+
+      const firestore = await import(
+        "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+      );
+
+      await Promise.all([
+        import(new URL(
+          "modulos/tarjetas.js", base
+        ).href),
+
+        import(new URL(
+          "modulos/fotos.js", base
+        ).href),
+
+        import(new URL(
+          "modulos/productos.js", base
+        ).href)
+      ]);
+
+      const servicios = {
+        ...firestore,
+        auth,
+        db
+      };
+
+      if (!document.getElementById(
+        "cg-panel-css"
+      )) {
+
+        const estilo =
+          document.createElement("link");
+
+        estilo.id = "cg-panel-css";
+        estilo.rel = "stylesheet";
+
+        estilo.href = new URL(
+          "panel.css?v=5", base
+        ).href;
+
+        document.head.appendChild(estilo);
+
+      }
+
+      if (!auth.currentUser) {
+        throw new Error(
+          "Debes iniciar sesión."
+        );
+      }
+
+      window.CGTarjetas.montar(tarjetas, {
+
+        portadas: {},
+
+        subirFotos: categoria => {
+
+          if (!auth.currentUser) return;
+
+          window.CGFotos.abrir(
+            categoria, servicios
+          );
+
+        },
+
+        editarProductos: categoria => {
+
+          if (!auth.currentUser) return;
+
+          window.CGProductos.abrir(
+            categoria, servicios
+          );
+
+        }
+
+      });
+
+      estado.remove();
+
+    } catch (error) {
+
+      estado.textContent =
+        "Error al cargar el panel: " +
+        error.message;
+
+      const reintentar =
+        document.createElement("button");
+
+      reintentar.textContent =
+        "Volver a intentar";
+
+      reintentar.onclick = () => {
+        seccion.remove();
+        cargarPanel();
+      };
+
+      seccion.appendChild(reintentar);
+
+    } finally {
+
+      cargando = false;
+
+    }
+
+  }
+
+  const observador =
+    new MutationObserver(cargarPanel);
+
+  observador.observe(document.body, {
+    childList: true,
+    subtree: true
   });
 
-  seccion.appendChild(lista);
-  seccion.appendChild(detalle);
-  panel.appendChild(seccion);
-
-}
-
-const observador = new MutationObserver(cargarPanel);
-
-observador.observe(document.body, {
-  childList: true,
-  subtree: true
-});
-
-cargarPanel();
+  cargarPanel();
 
 })();
