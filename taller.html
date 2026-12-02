@@ -46,6 +46,26 @@ const {signInWithEmailAndPassword} = await import(
 
 await auth.authStateReady();
 
+const salir = document.createElement("button");
+salir.textContent = "Cerrar sesión";
+salir.hidden = true;
+salir.style.cssText = "background:#986b48;color:white;padding:10px 20px;border:0;border-radius:8px;margin-top:25px";
+
+document.body.appendChild(salir);
+
+auth.onAuthStateChanged(usuario => {
+salir.hidden = !usuario;
+});
+
+salir.onclick = async () => {
+try {
+await auth.signOut();
+location.reload();
+} catch(error) {
+alert("No se pudo cerrar la sesión");
+}
+};
+
 if (auth.currentUser) {
 
 formulario.hidden = true;
