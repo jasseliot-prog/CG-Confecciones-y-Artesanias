@@ -1,136 +1,516 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi Taller | Prueba</title>
+<meta name="viewport"
+ content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#986b48">
+
+<title>Mi Taller | C &amp; G</title>
+
+<link rel="stylesheet" href="./panel.css?v=7">
+
+<style>
+
+:root{
+  --fondo:#f7e9e7;
+  --suave:#dce9c4;
+  --panel:#fffaf0;
+  --cuero:#986b48;
+  --cafe:#69462f;
+  --crema:#fff9ef;
+}
+
+*{box-sizing:border-box}
+
+[hidden]{display:none!important}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--cafe);
+  font-family:Georgia,serif;
+  background:linear-gradient(
+    120deg,var(--fondo),var(--suave)
+  );
+  background-attachment:fixed;
+}
+
+.barra{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px;
+  color:#fff9ef;
+  background:linear-gradient(
+    135deg,#ad6836,#74380f
+  );
+  border:2px dashed #d7ad7e;
+}
+
+.barra a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:20px 14px;
+  text-align:center;
+}
+
+.hero-contenido{
+  position:relative;
+  z-index:2;
+}
+
+.logos{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  max-width:700px;
+  margin:auto;
+}
+
+.logos img{
+  width:42%;
+  max-width:220px;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 8px #69462f30);
+}
+
+.logos.unico img{
+  width:55%;
+}
+
+.placa{
+  display:inline-block;
+  position:relative;
+  padding:13px 28px;
+  margin:18px auto;
+  background:linear-gradient(
+    #aa632f,#75380f
+  );
+  color:#fff9ef;
+  border:3px solid #c69a68;
+  outline:1px dashed #fff0d4;
+  outline-offset:-7px;
+  border-radius:40px;
+  box-shadow:0 5px 12px #69462f40;
+  font-size:clamp(25px,6vw,38px);
+  font-style:italic;
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.5;
+  margin:8px auto;
+}
+
+.portada-local{
+  display:block;
+  width:100%;
+  max-width:950px;
+  max-height:320px;
+  object-fit:cover;
+  margin:18px auto;
+  border:2px solid #c69a68;
+  border-radius:18px;
+  box-shadow:0 5px 14px #69462f30;
+}
+
+#decoracion{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+
+.adorno{
+  position:absolute;
+  top:-45px;
+  font-size:23px;
+  animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+  from{
+    transform:translateY(-30px);
+  }
+  to{
+    transform:translate(40px,800px)
+      rotate(120deg);
+  }
+}
+
+main{
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  padding:12px;
+}
+
+#login{
+  max-width:480px;
+  margin:15px auto;
+  padding:24px;
+  background:#fffaf2;
+  border:1px solid #d0a77c;
+  border-radius:20px;
+  box-shadow:0 5px 15px #69462f20;
+}
+
+#login label{
+  display:block;
+  text-align:left;
+  font-weight:bold;
+  margin:15px 0 5px;
+}
+
+#login input{
+  width:100%;
+  padding:14px;
+  border:1px solid #c9a27d;
+  border-radius:10px;
+  background:#fffdf8;
+  font-size:16px;
+  color:var(--cafe);
+}
+
+.boton-taller{
+  padding:13px 20px;
+  border:1px solid #c69a68;
+  border-radius:10px;
+  background:linear-gradient(
+    #ab693a,#824318
+  );
+  color:#fff9ef;
+  font:inherit;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#entrar{
+  width:100%;
+  margin-top:20px;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:default;
+}
+
+#estado{
+  text-align:center;
+  padding:10px;
+}
+
+#panel{
+  width:100%;
+  margin:auto;
+}
+
+#salir{
+  display:block;
+  margin:22px auto;
+}
+
+#aniversario{
+  max-width:420px;
+  margin:15px auto;
+  padding:15px;
+  border:1px dashed #986b48;
+  border-radius:15px;
+  background:#fff9ef;
+}
+
+#numero-aniversario{
+  display:block;
+  font-size:30px;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#fff9ef;
+  background:#75401e;
+}
+
+body.sesion-activa .portada-local,
+body.sesion-activa .mensaje-temporada{
+  display:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .adorno{display:none}
+}
+
+</style>
 </head>
 
-<body style="background:#f4e6d2;color:#69462f;text-align:center;padding:30px">
+<body>
 
-<h1>Mi Taller | C & G</h1>
+<nav class="barra">
+  <strong>C &amp; G · Mi Taller</strong>
+  <a href="./index.html">Visitar mi tienda</a>
+</nav>
 
-<form id="login">
+<header class="hero">
 
-<input id="correo" type="email"
-placeholder="Correo" required>
+  <div id="decoracion"
+    aria-hidden="true"></div>
 
-<br><br>
+  <div class="hero-contenido">
 
-<input id="clave" type="password"
-placeholder="Contraseña" required>
+    <div class="logos unico"
+      id="contenedor-logos">
 
-<br><br>
+      <img id="logo-estacion"
+        src="./logo-normal.jpg"
+        alt="Logo C &amp; G">
 
-<button id="entrar" type="submit" disabled>
-Entrar
-</button>
+      <img id="logo-celebracion"
+        alt="Logo de celebración"
+        hidden>
 
-</form>
+    </div>
 
-<p id="estado">Conectando con Firebase...</p>
+    <h1 class="placa">Mi Taller C &amp; G</h1>
+
+    <div class="mensaje-temporada">
+
+      <p id="titulo-temporada"></p>
+
+      <p id="texto-temporada"></p>
+
+      <p id="mensaje-celebracion"
+        hidden></p>
+
+    </div>
+
+    <div id="aniversario" hidden>
+      Celebramos nuestra historia
+      <strong id="numero-aniversario">
+      </strong>
+    </div>
+
+    <img class="portada-local"
+      src="./portada-local.png"
+      alt="Local C &amp; G">
+
+  </div>
+
+</header>
+
+<main>
+
+  <form id="login">
+
+    <h2>Bienvenida al taller</h2>
+
+    <p>Ingresa con tu cuenta de administración.</p>
+
+    <label for="correo">
+      Correo electrónico
+    </label>
+
+    <input id="correo"
+      type="email"
+      autocomplete="username"
+      required>
+
+    <label for="clave">
+      Contraseña
+    </label>
+
+    <input id="clave"
+      type="password"
+      autocomplete="current-password"
+      required>
+
+    <button id="entrar"
+      class="boton-taller"
+      type="submit"
+      disabled>
+      Entrar
+    </button>
+
+  </form>
+
+  <p id="estado" role="status">
+    Conectando con Firebase...
+  </p>
+
+  <div id="zona-taller"></div>
+
+  <button id="salir"
+    class="boton-taller"
+    type="button"
+    hidden>
+    Cerrar sesión
+  </button>
+
+</main>
+
+<footer>
+  C &amp; G · Creaciones con historia
+  <p id="antiguedad"></p>
+  <span id="anio"></span>
+</footer>
+
+<span id="texto-destacados" hidden></span>
+
+<script src="./temporadas.js"></script>
 
 <script type="module">
 
-const estado = document.getElementById("estado");
-const formulario = document.getElementById("login");
-const boton = document.getElementById("entrar");
+const estado =
+  document.getElementById("estado");
 
-try {
+const formulario =
+  document.getElementById("login");
 
-const {auth} = await import("./js/firebase.js");
+const boton =
+  document.getElementById("entrar");
 
-const {signInWithEmailAndPassword} = await import(
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+const salir =
+  document.getElementById("salir");
+
+const zona =
+  document.getElementById("zona-taller");
+
+formulario.addEventListener(
+  "submit", e => e.preventDefault()
 );
 
-await auth.authStateReady();
+try{
 
-const salir = document.createElement("button");
-salir.textContent = "Cerrar sesión";
-salir.hidden = true;
-salir.style.cssText = "background:#986b48;color:white;padding:10px 20px;border:0;border-radius:8px;margin-top:25px";
+  const {auth} =
+    await import("./js/firebase.js");
 
-document.body.appendChild(salir);
+  const {
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+  } = await import(
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+  );
 
-auth.onAuthStateChanged(usuario => {
-salir.hidden = !usuario;
-});
+  await auth.authStateReady();
 
-salir.onclick = async () => {
-try {
-await auth.signOut();
-location.reload();
-} catch(error) {
-alert("No se pudo cerrar la sesión");
-}
-};
+  onAuthStateChanged(auth, usuario => {
 
-if (auth.currentUser) {
+    formulario.hidden = !!usuario;
+    salir.hidden = !usuario;
 
-formulario.hidden = true;
-estado.textContent = "Inicio de sesión correcto";
+    document.body.classList.toggle(
+      "sesion-activa", !!usuario
+    );
 
-estado.insertAdjacentHTML("afterend", `
-<section id="panel">
-<h2>Bienvenida a Mi Taller</h2>
-<p>C & G Confecciones y Artesanías</p>
-<p>Creaciones con historia</p>
-</section>
-`);
+    if(usuario){
 
-} else {
+      estado.textContent =
+        "Inicio de sesión correcto";
 
-estado.textContent = "Firebase conectado";
+      if(!document.getElementById("panel")){
 
-}
-boton.disabled = false;
+        zona.innerHTML = `
+          <section id="panel">
+            <h2>Mis creaciones</h2>
+          </section>
+        `;
 
-formulario.addEventListener("submit", async (e) => {
+      }
 
-e.preventDefault();
+    }else{
 
-boton.disabled = true;
-estado.textContent = "Verificando cuenta...";
+      zona.replaceChildren();
 
-try {
+      estado.textContent =
+        "Firebase conectado";
 
-await signInWithEmailAndPassword(
-auth,
-document.getElementById("correo").value.trim(),
-document.getElementById("clave").value
-);
+    }
 
-formulario.hidden = true;
-estado.textContent = "Inicio de sesión correcto";
+    boton.disabled = false;
 
-estado.insertAdjacentHTML("afterend", `
-<section id="panel">
-<h2>Bienvenida a Mi Taller</h2>
-<p>C & G Confecciones y Artesanías</p>
-<p>Creaciones con historia</p>
-</section>
-`);
+  }, error => {
 
-} catch(error) {
+    estado.textContent =
+      "Error de sesión: " + error.message;
 
-estado.textContent = "Error: " + error.code;
+  });
 
-} finally {
+  formulario.addEventListener(
+    "submit", async e => {
 
-boton.disabled = false;
+      e.preventDefault();
 
-}
+      boton.disabled = true;
 
-});
+      estado.textContent =
+        "Verificando cuenta...";
 
-} catch(error) {
+      try{
 
-<script src="./panel.js?v=6"></script>
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("correo")
+            .value.trim(),
+          document.getElementById("clave")
+            .value
+        );
+
+        document.getElementById("clave")
+          .value = "";
+
+      }catch(error){
+
+        estado.textContent =
+          "No se pudo iniciar sesión: " +
+          error.code;
+
+      }finally{
+
+        boton.disabled = false;
+
+      }
+
+    }
+  );
+
+  salir.onclick = async () => {
+
+    try{
+
+      await signOut(auth);
+      location.reload();
+
+    }catch(error){
+
+      estado.textContent =
+        "No se pudo cerrar la sesión.";
+
+    }
+
+  };
+
+}catch(error){
+
+  estado.textContent =
+    "Error de conexión: " + error.message;
 
 }
 
 </script>
-<script src="./panel.js"></script>
+
+<script src="./panel.js?v=7"></script>
+
 </body>
 </html>
