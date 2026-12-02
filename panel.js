@@ -1,5 +1,6 @@
 
-(function () {
+(function(){
+
   "use strict";
 
   const base = new URL(
@@ -8,16 +9,16 @@
 
   let cargando = false;
 
-  async function cargarPanel() {
+  async function cargarPanel(){
 
     const panel =
       document.getElementById("panel");
 
-    if (!panel || cargando) return;
+    if(!panel || cargando) return;
 
-    if (
-      document.getElementById("categorias")
-    ) return;
+    if(panel.querySelector("#categorias")){
+      return;
+    }
 
     cargando = true;
 
@@ -26,51 +27,54 @@
 
     seccion.id = "categorias";
 
-    const titulo =
-      document.createElement("h2");
-
-    titulo.textContent = "Mis creaciones";
-
-    const tarjetas =
-      document.createElement("div");
-
-    tarjetas.id = "cg-contenedor";
-
     const estado =
       document.createElement("p");
 
     estado.textContent =
-      "Cargando categorías...";
+      "Cargando mis creaciones...";
 
-    seccion.append(
-      titulo, estado, tarjetas
-    );
+    const contenedor =
+      document.createElement("div");
+
+    seccion.append(estado,contenedor);
 
     panel.appendChild(seccion);
 
-    try {
+    try{
 
-      const { auth, db } = await import(
-        new URL("js/firebase.js", base).href
+      const {auth,db} = await import(
+        new URL("js/firebase.js",base).href
       );
 
       const firestore = await import(
         "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
       );
 
+      await auth.authStateReady();
+
+      if(!auth.currentUser || !panel.isConnected){
+        return;
+      }
+
       await Promise.all([
+
         import(new URL(
-          "modulos/tarjetas.js", base
+          "modulos/tarjetas.js?v=7",base
         ).href),
 
         import(new URL(
-          "modulos/fotos.js", base
+          "modulos/fotos.js?v=7",base
         ).href),
 
         import(new URL(
-          "modulos/productos.js", base
+          "modulos/productos.js?v=7",base
         ).href)
+
       ]);
+
+      if(!auth.currentUser || !panel.isConnected){
+        return;
+      }
 
       const servicios = {
         ...firestore,
@@ -78,51 +82,50 @@
         db
       };
 
-      if (!document.getElementById(
-        "cg-panel-css"
-      )) {
+      const portadas = {};
 
-        const estilo =
-          document.createElement("link");
+      window.CGTarjetas.montar(
+        contenedor,{
 
-        estilo.id = "cg-panel-css";
-        estilo.rel = "stylesheet";
+          portadas,
 
-        estilo.href = new URL(
-          "panel.css?v=5", base
-        ).href;
+          subirFotos: categoria => {
 
-        document.head.appendChild(estilo);
+            if(!auth.currentUser) return;
 
-      }
+            window.CGFotos.abrir(
+              categoria,
+              servicios
+            );
 
-      if (!auth.currentUser) {
-        throw new Error(
-          "Debes iniciar sesión."
-        );
-      }
+          },
 
-      window.CGTarjetas.montar(tarjetas, {
+          editarProductos: categoria => {
 
-        portadas: {},
+            if(!auth.currentUser) return;
 
-        subirFotos: categoria => {
+            window.CGProductos.abrir(
+              categoria,
+              servicios
+            );
 
-          if (!auth.currentUser) return;
+          }
 
-          window.CGFotos.abrir(
-            categoria, servicios
-          );
+        }
+      );
 
-        },
+      contenedor.querySelectorAll(
+        ".cg-portada"
+      ).forEach(portada => {
 
-        editarProductos: categoria => {
+        if(!portada.querySelector("img")){
 
-          if (!auth.currentUser) return;
+          portada.style.display = "grid";
+          portada.style.placeItems = "center";
+          portada.style.color = "#986b48";
 
-          window.CGProductos.abrir(
-            categoria, servicios
-          );
+          portada.textContent =
+            "Portada pendiente";
 
         }
 
@@ -130,26 +133,33 @@
 
       estado.remove();
 
-    } catch (error) {
+    }catch(error){
 
       estado.textContent =
-        "Error al cargar el panel: " +
+        "Error al cargar las tarjetas: " +
         error.message;
 
       const reintentar =
         document.createElement("button");
 
+      reintentar.type = "button";
+
+      reintentar.className =
+        "boton-taller";
+
       reintentar.textContent =
         "Volver a intentar";
 
       reintentar.onclick = () => {
+
         seccion.remove();
         cargarPanel();
+
       };
 
       seccion.appendChild(reintentar);
 
-    } finally {
+    }finally{
 
       cargando = false;
 
@@ -160,9 +170,11 @@
   const observador =
     new MutationObserver(cargarPanel);
 
-  observador.observe(document.body, {
-    childList: true,
-    subtree: true
+  observador.observe(document.body,{
+
+    childList:true,
+    subtree:true
+
   });
 
   cargarPanel();
