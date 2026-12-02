@@ -82,7 +82,36 @@
         db
       };
 
-      const portadas = {};
+      const portadas = {
+
+        "Sandalias":
+          new URL("portada-chalas.jpg",base).href,
+
+        "Cinturones":
+          new URL("portada-correas.jpg",base).href,
+
+        "Carteras":
+          new URL("portada-carteras.jpg",base).href,
+
+        "Bolsos":
+          new URL("portada-bolsos.jpg",base).href,
+
+        "Billeteras":
+          new URL("portada-billeteras.jpg",base).href,
+
+        "Monederos":
+          new URL("portada-monederos.jpg",base).href,
+
+        "Pecheras":
+          new URL("portada-pecheras.jpg",base).href,
+
+        "Otras artesanías":
+          new URL("portada-otras-artesanias.jpg",base).href,
+
+        "Mano de obra":
+          new URL("portada-mano-de-obra.jpg",base).href
+
+      };
 
       window.CGTarjetas.montar(
         contenedor,{
@@ -113,23 +142,6 @@
 
         }
       );
-
-      contenedor.querySelectorAll(
-        ".cg-portada"
-      ).forEach(portada => {
-
-        if(!portada.querySelector("img")){
-
-          portada.style.display = "grid";
-          portada.style.placeItems = "center";
-          portada.style.color = "#986b48";
-
-          portada.textContent =
-            "Portada pendiente";
-
-        }
-
-      });
 
       estado.remove();
 
