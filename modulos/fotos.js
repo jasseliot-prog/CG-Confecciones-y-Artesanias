@@ -5,16 +5,16 @@
     "https://cg-fotografias.jasse-liot.workers.dev/";
 
   const CATEGORIAS_WORKER = {
-    "Sandalias": "Cuero",
-    "Chalas": "Cuero",
-    "Cinturones": "Cuero",
-    "Correas": "Cuero",
-    "Carteras": "Cuero",
-    "Bolsos": "Cuero",
-    "Billeteras": "Cuero",
-    "Monederos": "Cuero",
-    "Pecheras": "Cuero",
-    "Otras artesanías": "Artesanías",
+    "Sandalias": "Sandalias",
+    "Chalas": "Chalas",
+    "Cinturones": "Cinturones",
+    "Correas": "Correas",
+    "Carteras": "Carteras",
+    "Bolsos": "Bolsos",
+    "Billeteras": "Billeteras",
+    "Monederos": "Monederos",
+    "Pecheras": "Pecheras",
+    "Otras artesanías": "Otras artesanías",
     "Mano de obra": "Mano de obra"
   };
 
@@ -142,6 +142,7 @@
       archivos = Array.from(entrada.files).filter(f =>
         ["image/jpeg", "image/png", "image/webp"]
           .includes(f.type) &&
+        f.size > 0 &&
         f.size <= 5 * 1024 * 1024
       );
 
@@ -178,7 +179,7 @@
       if (archivos.length !== entrada.files.length) {
 
         estado.textContent +=
-          " Algunas fotos superan 5 MB o tienen un formato no admitido.";
+          " Algunas fotos están vacías, superan 5 MB o tienen un formato no admitido.";
       }
     };
 
@@ -248,9 +249,9 @@
 
           if (
             !respuesta.ok ||
-            !resultado.correcto ||
-            typeof resultado.foto !== "string" ||
-            !resultado.foto.startsWith("https://")
+            !resultado.success ||
+            typeof resultado.url !== "string" ||
+            !resultado.url.startsWith("https://")
           ) {
 
             throw new Error(
@@ -258,7 +259,7 @@
             );
           }
 
-          subidas[i] = resultado.foto;
+          subidas[i] = resultado.url;
         }
 
         if (auth.currentUser?.uid !== usuario.uid) {
@@ -266,32 +267,47 @@
           throw new Error("La sesión cambió.");
         }
 
-        await addDoc(
+        estado.textContent =
+          "Guardando fotografías como pendientes...";
 
-          collection(db, "pendientes"),
+        try {
 
-          {
-            categoria: categoria,
-            nombre: "",
-            descripcion: "",
-            precio: 0,
-            oferta: 0,
-            stock: 0,
-            stockRegistrado: false,
-            foto: subidas[0],
-            fotos: [...subidas],
-            colores: [],
-            tallas: [],
-            medidas: [],
-            modelos: [],
-            publico: [],
-            hebillas: [],
-            variantes: [],
-            creado: serverTimestamp(),
-            actualizado: serverTimestamp()
-          }
+          await addDoc(
 
-        );
+            collection(db, "pendientes"),
+
+            {
+              categoria: categoria,
+              nombre: "",
+              descripcion: "",
+              precio: 0,
+              oferta: 0,
+              stock: 0,
+              stockRegistrado: false,
+              foto: subidas[0],
+              fotos: [...subidas],
+              colores: [],
+              tallas: [],
+              medidas: [],
+              modelos: [],
+              publico: [],
+              hebillas: [],
+              variantes: [],
+              creado: serverTimestamp(),
+              actualizado: serverTimestamp()
+            }
+
+          );
+
+        } catch (error) {
+
+          throw new Error(
+            "Las fotos llegaron a Cloudinary, " +
+            "pero Firebase no pudo guardar el pendiente: " +
+            error.message
+          );
+
+        }
 
         ventana.close();
 
@@ -308,7 +324,7 @@
       } finally {
 
         ocupado = false;
-        guardar.disabled = false;
+        guardar.disabled = !archivos.length;
         cancelar.disabled = false;
         entrada.disabled = false;
 
