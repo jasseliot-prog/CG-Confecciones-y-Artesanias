@@ -1,96 +1,224 @@
+
+/* C & G - MI TALLER */
+
 #panel {
-  max-width: 1100px;
+  box-sizing: border-box;
+  max-width: 1200px;
   margin: auto;
-  color: #75401e;
-  font-family: Georgia, serif;
-}
-
-#categorias {
-  margin-top: 25px;
-  padding-bottom: 30px;
-}
-
-#categorias h2 {
-  font-size: 28px;
-  color: #75401e;
-}
-
-.lista-categorias {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.categoria,
-.tarjeta-categoria {
-  position: relative;
-  background: linear-gradient(
-    #fffaf0, #fff0da
-  );
-  border: 2px solid #d6a36d;
-  border-radius: 18px;
   padding: 12px;
-  color: #75401e;
   font-family: Georgia, serif;
-  font-size: 19px;
-  font-weight: bold;
-  box-shadow: 0 4px 12px #75401e20;
+  color: #75401e;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    var(--fondo, #f7e9e7),
+    var(--suave, #dce9c4)
+  );
 }
 
-.categoria::after,
-.tarjeta-categoria::after {
+#panel h2 {
+  color: #75401e;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+#panel #categorias {
+  margin-top: 20px;
+  padding-bottom: 25px;
+}
+
+#panel .lista-categorias,
+#panel .cg-categorias {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: auto;
+}
+
+/* TARJETAS DE CUERO */
+
+#panel .categoria,
+#panel .tarjeta-categoria,
+#panel .cg-tarjeta {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(
+    145deg, #fffaf0, #f5dfbf
+  );
+  border: 3px solid #fff8eb;
+  border-radius: 20px;
+  padding: 10px;
+  color: #75401e;
+  box-shadow:
+    0 0 0 1px #c59b70,
+    0 5px 9px #69462f40;
+}
+
+#panel .cg-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* COSTURAS */
+
+#panel .categoria::before,
+#panel .cg-tarjeta::before,
+#panel .tarjeta-categoria::before {
   content: "";
   position: absolute;
-  inset: 4px;
-  border: 1px dashed #ca925b;
-  border-radius: 13px;
+  inset: 3px;
+  border: 1.5px dashed #bb8b5d;
+  border-radius: 15px;
   pointer-events: none;
 }
 
-.tarjeta-categoria img {
+/* FOTOGRAFÍAS */
+
+#panel .cg-portada {
   width: 100%;
-  height: 130px;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #ead5b7;
+}
+
+#panel .cg-portada img,
+#panel .tarjeta-categoria img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 13px;
 }
 
-.nombre-categoria {
+/* PLACAS CON NOMBRES */
+
+#panel .cg-titulo,
+#panel .nombre-categoria {
+  position: relative;
+  z-index: 1;
+  width: 94%;
+  box-sizing: border-box;
+  margin: -20px auto 5px;
+  padding: 9px 16px;
   background: linear-gradient(
-    #ad652e, #793b12
+    #a45b28, #74350f
   );
-  color: #fff8eb;
+  border: 2px solid #d5a46d;
   border-radius: 30px;
-  padding: 8px;
+  box-shadow: 0 3px 5px #56301750;
+  color: #fff8e8;
+  text-align: center;
+  font-size: clamp(14px, 3.5vw, 23px);
   font-style: italic;
-}
-
-.boton-fotos,
-.boton-editar {
-  width: 100%;
-  margin-top: 8px;
-  padding: 12px 5px;
-  border-radius: 12px;
   font-family: Georgia, serif;
-  font-size: 16px;
-  font-weight: bold;
 }
 
-.boton-fotos {
-  background: linear-gradient(
-    #ad652e, #843e10
+/* REMACHES DORADOS */
+
+#panel .cg-titulo::before,
+#panel .cg-titulo::after,
+#panel .nombre-categoria::before,
+#panel .nombre-categoria::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fff3b8,
+    #bd8b39,
+    #704019
   );
-  color: white;
-  border: none;
+  box-shadow: 0 1px 3px #392009;
 }
 
-.boton-editar {
-  background: #fff9ef;
-  color: #75401e;
-  border: 1px solid #bd824c;
+#panel .cg-titulo::before,
+#panel .nombre-categoria::before {
+  left: 5px;
 }
+
+#panel .cg-titulo::after,
+#panel .nombre-categoria::after {
+  right: 5px;
+}
+
+/* BOTONES */
+
+#panel .cg-tarjeta button,
+#panel .boton-fotos,
+#panel .boton-editar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 2px 0;
+  padding: 8px 4px;
+  border-radius: 9px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* SUBIR FOTOS */
+
+#panel .cg-subir,
+#panel .boton-fotos {
+  color: #fff9ef;
+  background: linear-gradient(
+    #b6743e, #834011
+  );
+  border: 1px solid #d3a171;
+  box-shadow: 0 2px 4px #75401e30;
+}
+
+#panel .cg-subir::before,
+#panel .boton-fotos::before {
+  content: "📷 ";
+}
+
+/* VER Y EDITAR */
+
+#panel .cg-editar,
+#panel .boton-editar {
+  color: #633414;
+  background: #fff6e7;
+  border: 1.5px solid #9b5a2b;
+}
+
+#panel .cg-editar::before,
+#panel .boton-editar::before {
+  content: "✎ ";
+}
+
+/* INTERACCIÓN */
+
+#panel button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+#panel button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* TRES COLUMNAS EN COMPUTADOR */
 
 @media (min-width: 800px) {
-  .lista-categorias {
-    grid-template-columns: repeat(3, 1fr);
+  #panel .lista-categorias,
+  #panel .cg-categorias {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #panel .cg-tarjeta button {
+    font-size: 16px;
   }
 }
