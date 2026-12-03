@@ -1050,10 +1050,25 @@ document.querySelectorAll(".categoria")
 .forEach(boton=>{
 
  boton.onclick = ()=>{
-  if (boton.dataset.categoria === "Sandalias") {
-    window.location.href = "sandalias/index.html";
-    return;
-  }
+     const rutas = {
+      "Sandalias": "sandalias/index.html",
+      "Cinturones": "correas/index.html",
+      "Carteras": "carteras/index.html",
+      "Bolsos": "bolsos/index.html",
+      "Billeteras": "billeteras/index.html",
+      "Monederos": "monederos/index.html",
+      "Pecheras": "pecheras/index.html",
+      "Otras artesanías": "otras-artesanias/index.html",
+      "Mano de obra": "mano-de-obra/index.html"
+    };
+
+    const ruta = rutas[boton.dataset.categoria];
+
+    if (ruta) {
+      window.location.href = ruta;
+      return;
+    }
+
 
   categoriaActual =
    boton.dataset.categoria;
