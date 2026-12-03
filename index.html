@@ -558,7 +558,12 @@ Consultar promociones
 
 <div class="rejilla"
  id="lista-novedades"></div>
+filtrar();
 
+document.getElementById("productos").scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+});
 <button class="boton whatsapp"
  data-whatsapp="Hola C & G, quisiera conocer sus nuevas creaciones.">
 Consultar novedades
