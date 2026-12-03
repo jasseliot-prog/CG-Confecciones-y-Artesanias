@@ -133,7 +133,49 @@ function mostrarProductos(lista) {
       nodo("h3", p.nombre || "Creación artesanal"),
       nodo("p", p.descripcion || "")
     );
+if (
+  categoria === "Mano de obra" ||
+  categoria === "Clientes felices" ||
+  categoria === "Trabajos personalizados"
+) {
 
+  if (categoria === "Trabajos personalizados") {
+
+    const consultar = nodo(
+      "button",
+      "Consultar valor por WhatsApp"
+    );
+
+    consultar.type = "button";
+
+    consultar.onclick = () => {
+
+      const numero = document.body.dataset.whatsapp;
+
+      if (!numero) {
+        alert("Contacto no configurado.");
+        return;
+      }
+
+      const texto = "Hola, quisiera consultar el valor de: " + p.nombre;
+
+      window.open(
+        "https://wa.me/" + numero + "?text=" +
+        encodeURIComponent(texto),
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    };
+
+    tarjeta.append(consultar);
+
+  }
+
+  contenedor.append(tarjeta);
+  return;
+
+}
     const precio = nodo(
       "p",
       moneda(precioProducto(p))
