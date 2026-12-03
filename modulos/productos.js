@@ -23,7 +23,9 @@
       return;
     }
 
-    const mano = categoria === "Mano de obra";
+    const mano = categoria === "Mano de obra" ||
+  categoria === "Trabajos personalizados" ||
+  categoria === "Clientes felices";
 
     const ventana = document.createElement("dialog");
 
