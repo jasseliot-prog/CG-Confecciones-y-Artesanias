@@ -151,23 +151,38 @@ if (
 
     consultar.onclick = () => {
 
-      const numero = document.body.dataset.whatsapp;
+  const opcion = prompt(
+    "Selecciona un contacto:\n\n" +
+    "1. WhatsApp 1\n" +
+    "2. WhatsApp 2"
+  );
 
-      if (!numero) {
-        alert("Contacto no configurado.");
-        return;
-      }
+  if (opcion === null) return;
 
-      const texto = "Hola, quisiera consultar el valor de: " + p.nombre;
+  const numeros = {
+    "1": "56990415506",
+    "2": "56975744436"
+  };
 
-      window.open(
-        "https://wa.me/" + numero + "?text=" +
-        encodeURIComponent(texto),
-        "_blank",
-        "noopener,noreferrer"
-      );
+  const numero = numeros[opcion.trim()];
 
-    };
+  if (!numero) {
+    alert("Selecciona 1 o 2.");
+    return;
+  }
+
+  const texto =
+    "Hola, quisiera consultar el valor de: " +
+    p.nombre;
+
+  window.open(
+    "https://wa.me/" + numero + "?text=" +
+    encodeURIComponent(texto),
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+};
 
     tarjeta.append(consultar);
 
