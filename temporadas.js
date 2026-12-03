@@ -618,7 +618,44 @@ function actualizarTemporada(){
   "numero-aniversario"
  ).textContent =
   anos+" años";
+let numeroLogo = document.getElementById("numero-logo-cg");
 
+if (!numeroLogo) {
+  numeroLogo = document.createElement("span");
+  numeroLogo.id = "numero-logo-cg";
+  contenedorLogos.appendChild(numeroLogo);
+}
+
+contenedorLogos.style.position = "relative";
+
+numeroLogo.textContent = anos;
+
+numeroLogo.style.cssText = `
+  position:absolute;
+  color:#ffe19a;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  text-shadow:1px 2px 3px #542400;
+  pointer-events:none;
+  z-index:5;
+`;
+
+numeroLogo.hidden = nombreCelebracion !== "aniversario";
+
+if (!numeroLogo.hidden) {
+  numeroLogo.style.left =
+    (logoCelebracion.offsetLeft +
+    logoCelebracion.offsetWidth * 0.49) + "px";
+
+  numeroLogo.style.top =
+    (logoCelebracion.offsetTop +
+    logoCelebracion.offsetHeight * 0.15) + "px";
+
+  numeroLogo.style.fontSize =
+    (logoCelebracion.offsetWidth * 0.065) + "px";
+
+  numeroLogo.style.transform = "translate(-50%,-50%)";
+}
  let antiguedad = anos;
 
  if(
