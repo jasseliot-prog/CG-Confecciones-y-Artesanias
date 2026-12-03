@@ -10,7 +10,9 @@
     ["Monederos", "Monederos"],
     ["Pecheras", "Pecheras"],
     ["Otras artesanías", "Otras artesanías"],
-    ["Mano de obra", "Mano de obra"]
+    ["Mano de obra", "Mano de obra"],
+["Trabajos personalizados", "Trabajos personalizados"],
+["Clientes felices", "Clientes felices"]
   ];
 
   const estilo = `
@@ -187,7 +189,9 @@
       );
 
       const editar = crearBoton(
-        categoria === "Mano de obra"
+        categoria === "Mano de obra" ||
+categoria === "Trabajos personalizados" ||
+categoria === "Clientes felices"
           ? "Ver / Editar trabajos"
           : "Ver / Editar productos",
         "cg-editar",
