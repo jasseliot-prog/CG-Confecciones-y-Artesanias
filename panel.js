@@ -63,7 +63,7 @@
         ).href),
 
         import(new URL(
-          "modulos/fotos.js?v=7",base
+        "modulos/fotos.js?v=8",base
         ).href),
 
         import(new URL(
