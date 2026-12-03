@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolsos | C & G</title>
+
+<link rel="stylesheet" href="../catalogo.css">
+
+<style>
+.portada-categoria{
+  width:100%;
+  max-height:280px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-top:20px;
+  border:1px solid #e5cfc0;
+}
+
+.logo{
+  width:120px;
+  border-radius:12px;
+}
+
+header h2, header p{
+  margin:5px;
+}
+</style>
+</head>
+
+<body data-categoria="Bolsos" data-whatsapp="">
+
+<header>
+  <img class="logo" src="../logo-navidad.png" alt="Logo C & G">
+  <h2>C & G</h2>
+  <p>Confecciones y Artesanías</p>
+  <p>Creaciones artesanales en cuero</p>
+</header>
+
+<main>
+
+<div class="barra">
+  <a class="volver" href="../index.html#catalogo">
+    ← Volver al catálogo
+  </a>
+
+  <button id="abrirCarrito">
+    🛒 Carrito (<span id="contadorCarrito">0</span>)
+  </button>
+</div>
+
+<img class="portada-categoria"
+src="../portada-bolsos.jpg"
+alt="Bolsos">
+
+<h1>Bolsos</h1>
+
+<p>Descubre nuestras creaciones artesanales en cuero.</p>
+
+<input id="buscador"
+type="search"
+placeholder="Buscar productos...">
+
+<div id="productos">
+  Cargando creaciones...
+</div>
+
+</main>
+
+<dialog id="ventanaCarrito">
+  <h2>Mi carrito</h2>
+  <div id="listaCarrito"></div>
+  <button id="enviarPedido">Enviar pedido por WhatsApp</button>
+  <button id="cerrarCarrito">Cerrar</button>
+</dialog>
+
+<footer>
+  C & G Confecciones y Artesanías
+</footer>
+
+<script src="../carrito.js"></script>
+<script type="module" src="../catalogo.js"></script>
+
+</body>
+</html>
