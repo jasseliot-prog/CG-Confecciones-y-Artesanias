@@ -618,7 +618,7 @@ function actualizarTemporada(){
   "numero-aniversario"
  ).textContent =
   anos+" años";
-
+anos+" años";
  let antiguedad = anos;
 
  if(
