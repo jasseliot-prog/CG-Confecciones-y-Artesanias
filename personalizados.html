@@ -1,69 +1,98 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#443138">
 
 <title>Trabajos personalizados | C & G</title>
 
-<link rel="stylesheet" href="../catalogo.css">
+<link rel="stylesheet" href="./catalogo.css">
 
 <style>
 .logo{
   width:120px;
   border-radius:12px;
 }
-header h2,header p{
+
+header h2,
+header p{
   margin:5px;
 }
+
 .portada{
+  margin:20px 0;
   padding:25px 18px;
-  margin-top:20px;
-  text-align:center;
   background:var(--crema);
   border:2px dashed var(--cuero);
   border-radius:18px;
+  text-align:center;
 }
-.portada h1{
-  margin-top:0;
-}
+
 .portada p{
   line-height:1.7;
 }
-#productos{
-  margin-top:20px;
-}
-.producto{
-  border:1px solid var(--borde);
-}
-.producto img{
-  aspect-ratio:4/3;
-}
-.producto p{
-  line-height:1.6;
-}
-.producto label{
-  display:block;
-  margin-top:12px;
-}
-.producto select,
-.producto textarea{
-  margin-top:6px;
-}
-.producto textarea{
-  min-height:85px;
-  resize:vertical;
-}
-.producto .whatsapp{
-  width:100%;
-  margin-top:14px;
-}
+
 .nota{
   background:#f4e6d2;
   border-radius:10px;
   padding:12px;
-  font-size:14px;
+  margin:12px 0;
+  line-height:1.5;
+}
+
+#productos{
+  margin-top:20px;
+}
+
+.producto img{
+  aspect-ratio:4/3;
+}
+
+.producto p{
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.producto label{
+  display:block;
+  margin-top:12px;
+}
+
+.producto select,
+.producto textarea{
+  margin-top:6px;
+}
+
+.producto textarea{
+  min-height:85px;
+  resize:vertical;
+}
+
+.producto .whatsapp{
+  width:100%;
+  margin-top:14px;
+}
+
+.galeria{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin-top:8px;
+}
+
+.galeria img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+@media(max-width:600px){
+  .portada{
+    padding:20px 14px;
+  }
 }
 </style>
 </head>
@@ -71,9 +100,11 @@ header h2,header p{
 <body>
 
 <header>
-  <img class="logo"
-  src="../logo-navidad.png"
-  alt="Logo C & G">
+  <img
+    class="logo"
+    src="./logo-navidad.png"
+    alt="Logo C & G"
+  >
 
   <h2>C & G</h2>
   <p>Confecciones y Artesanías</p>
@@ -83,18 +114,18 @@ header h2,header p{
 <main>
 
 <div class="barra">
-  <a class="volver"
-  href="../index.html#catalogo">
+  <a class="volver" href="./index.html#catalogo">
     ← Volver al catálogo
   </a>
 </div>
 
 <section class="portada">
+
   <h1>Trabajos personalizados</h1>
 
   <p>
     Cada creación tiene su propia historia.
-    Elaboramos trabajos artesanales en cuero
+    Elaboramos trabajos artesanales en cuero,
     adaptados a las necesidades de cada cliente.
   </p>
 
@@ -105,14 +136,19 @@ header h2,header p{
   </p>
 
   <div class="nota">
-    Los valores se consultan directamente,
-    ya que cada encargo es diferente.
+    <strong>Valor a consultar.</strong>
+    Cada encargo es diferente y su precio
+    depende del diseño, tamaño y detalles.
   </div>
+
 </section>
 
-<input id="buscador"
-type="search"
-placeholder="Buscar trabajos personalizados...">
+<input
+  id="buscador"
+  type="search"
+  placeholder="Buscar trabajos personalizados..."
+  aria-label="Buscar trabajos personalizados"
+>
 
 <div id="productos">
   <div class="estado">
@@ -128,7 +164,7 @@ placeholder="Buscar trabajos personalizados...">
 
 <script type="module">
 
-import { db } from "../js/firebase.js";
+import { db } from "./js/firebase.js";
 
 import {
   collection,
@@ -145,9 +181,11 @@ let trabajos = [];
 
 function nodo(tipo,texto){
   const elemento=document.createElement(tipo);
+
   if(texto!=null){
-    elemento.textContent=texto;
+    elemento.textContent=String(texto);
   }
+
   return elemento;
 }
 
@@ -165,6 +203,58 @@ function aviso(texto){
   contenedor.replaceChildren(elemento);
 }
 
+function fotosProducto(p){
+  const lista=[];
+
+  if(Array.isArray(p.fotos)){
+    lista.push(...p.fotos);
+  }
+
+  if(p.foto){
+    lista.unshift(p.foto);
+  }
+
+  if(p.imagen){
+    lista.push(p.imagen);
+  }
+
+  return [...new Set(
+    lista.filter(f=>
+      typeof f==="string" && f.trim()
+    )
+  )];
+}
+
+function elegirWhatsapp(mensaje){
+  const contacto=prompt(
+    "¿A qué WhatsApp deseas consultar?\n\n"+
+    "1. +56 9 9041 5506\n"+
+    "2. +56 9 7574 4436\n\n"+
+    "Escribe 1 o 2:"
+  );
+
+  if(contacto===null)return;
+
+  const numeros={
+    "1":"56990415506",
+    "2":"56975744436"
+  };
+
+  const numero=numeros[contacto.trim()];
+
+  if(!numero){
+    alert("Selecciona la opción 1 o 2.");
+    return;
+  }
+
+  window.open(
+    "https://wa.me/"+numero+
+    "?text="+encodeURIComponent(mensaje),
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
 function mostrar(lista){
   contenedor.replaceChildren();
 
@@ -177,18 +267,37 @@ function mostrar(lista){
     const tarjeta=nodo("article");
     tarjeta.className="producto";
 
-    const foto=
-      p.foto || p.fotos?.[0] || p.imagen;
+    const fotos=fotosProducto(p);
 
-    if(foto){
-      const imagen=nodo("img");
-      imagen.src=foto;
-      imagen.alt=p.nombre || "Trabajo personalizado";
-      imagen.loading="lazy";
-      tarjeta.append(imagen);
+    if(fotos.length){
+      const principal=nodo("img");
+
+      principal.src=fotos[0];
+      principal.alt=p.nombre || "Trabajo personalizado";
+      principal.loading="lazy";
+
+      tarjeta.append(principal);
+
+      if(fotos.length>1){
+        const galeria=nodo("div");
+        galeria.className="galeria";
+
+        fotos.slice(1).forEach(foto=>{
+          const imagen=nodo("img");
+
+          imagen.src=foto;
+          imagen.alt="Otra fotografía del trabajo";
+          imagen.loading="lazy";
+
+          galeria.append(imagen);
+        });
+
+        tarjeta.append(galeria);
+      }
     }
 
-    const nombre=p.nombre || "Creación personalizada";
+    const nombre=
+      p.nombre || "Creación personalizada";
 
     tarjeta.append(
       nodo("h3",nombre),
@@ -197,12 +306,25 @@ function mostrar(lista){
 
     const nota=nodo(
       "p",
-      "Valor a consultar según el encargo."
+      "Valor a consultar según las características del encargo."
     );
+
     nota.className="nota";
     tarjeta.append(nota);
 
-    const etiqueta=nodo("label","Medidas deseadas");
+    if(p.medidasOriginales){
+      tarjeta.append(
+        nodo(
+          "p",
+          "Medidas de referencia: "+p.medidasOriginales
+        )
+      );
+    }
+
+    const etiqueta=nodo(
+      "label",
+      "Medidas deseadas"
+    );
 
     const medidas=nodo("select");
 
@@ -226,6 +348,7 @@ function mostrar(lista){
     );
 
     const comentario=nodo("textarea");
+
     comentario.placeholder=
       "Indica medidas, colores o cambios (opcional).";
 
@@ -235,6 +358,7 @@ function mostrar(lista){
       "button",
       "Consultar valor por WhatsApp"
     );
+
     boton.type="button";
     boton.className="whatsapp";
 
@@ -243,41 +367,22 @@ function mostrar(lista){
         "Hola, C & G.",
         "Quisiera consultar por un trabajo personalizado.",
         "Producto: "+nombre,
+        "Referencia: "+p.id,
         "Medidas: "+medidas.value,
         "Detalles: "+
-          (comentario.value.trim() || "Por confirmar")
+          (comentario.value.trim() || "Por confirmar"),
+        "Página: "+location.href
       ].join("\n");
 
-      const contacto=prompt(
-        "¿A qué WhatsApp deseas consultar?\n\n"+
-        "1. +56 9 9041 5506\n"+
-        "2. +56 9 7574 4436\n\n"+
-        "Escribe 1 o 2:"
-      );
-
-      if(contacto===null)return;
-
-      const numeros={
-        "1":"56990415506",
-        "2":"56975744436"
-      };
-
-      const numero=numeros[contacto.trim()];
-
-      if(!numero){
-        alert("Selecciona la opción 1 o 2.");
-        return;
-      }
-
-      window.open(
-        "https://wa.me/"+numero+
-        "?text="+encodeURIComponent(mensaje),
-        "_blank",
-        "noopener,noreferrer"
-      );
+      elegirWhatsapp(mensaje);
     };
 
-    tarjeta.append(etiqueta,detalles,boton);
+    tarjeta.append(
+      etiqueta,
+      detalles,
+      boton
+    );
+
     contenedor.append(tarjeta);
   });
 }
@@ -285,15 +390,19 @@ function mostrar(lista){
 function filtrar(){
   const busqueda=normalizar(buscador.value);
 
-  mostrar(trabajos.filter(p=>
-    normalizar(
-      (p.nombre || "")+" "+
-      (p.descripcion || "")
-    ).includes(busqueda)
-  ));
+  mostrar(
+    trabajos.filter(p=>
+      normalizar(
+        (p.nombre || "")+" "+
+        (p.descripcion || "")
+      ).includes(busqueda)
+    )
+  );
 }
 
 async function cargar(){
+  aviso("Cargando creaciones...");
+
   try{
     const resultado=await getDocs(
       collection(db,"productos")
@@ -308,20 +417,28 @@ async function cargar(){
         normalizar(p.categoria)===
         normalizar("Trabajos personalizados") &&
         p.publicado!==false &&
-        p.estado!=="pendiente"
+        normalizar(p.estado)!=="pendiente"
       );
 
     filtrar();
+
   }catch(error){
     console.error(error);
-    aviso("No se pudieron cargar las creaciones.");
+
+    aviso(
+      "No se pudieron cargar las creaciones."
+    );
   }
 }
 
-buscador.addEventListener("input",filtrar);
+buscador.addEventListener(
+  "input",
+  filtrar
+);
 
 cargar();
 
 </script>
+
 </body>
 </html>
