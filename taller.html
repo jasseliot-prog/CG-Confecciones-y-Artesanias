@@ -511,6 +511,11 @@ try{
 </script>
 
 <script src="./panel.js?v=7"></script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw-taller.js")
+    .catch(error => console.error(error));
+}
+</script>
 </body>
 </html>
