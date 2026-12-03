@@ -327,14 +327,14 @@
           listaTexto(p.colores)
         );
 
-        if (pendiente) {
+                campo(
+          "precio",
+          "Precio normal ($ CLP)",
+          p.precio ?? "",
+          "number"
+        );
 
-          campo(
-            "precio",
-            "Precio normal ($ CLP)",
-            p.precio > 0 ? p.precio : "",
-            "number"
-          );
+        if (pendiente) {
 
           campo(
             "stock",
@@ -446,6 +446,23 @@
             datos[k] = separar(campos[k].value);
           }
 
+        }
+
+                if (!pendiente && !mano) {
+
+          const precio = Number(campos.precio.value);
+
+          if (
+            campos.precio.value === "" ||
+            !Number.isSafeInteger(precio) ||
+            precio < 0
+          ) {
+            estado.textContent =
+              "Introduce un precio válido.";
+            return;
+          }
+
+          datos.precio = precio;
         }
 
         if (pendiente) {
