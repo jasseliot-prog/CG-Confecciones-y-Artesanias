@@ -1050,6 +1050,10 @@ document.querySelectorAll(".categoria")
 .forEach(boton=>{
 
  boton.onclick = ()=>{
+  if (boton.dataset.categoria === "Sandalias") {
+    window.location.href = "sandalias/index.html";
+    return;
+  }
 
   categoriaActual =
    boton.dataset.categoria;
