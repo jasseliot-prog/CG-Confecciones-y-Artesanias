@@ -67,7 +67,7 @@
         ).href),
 
         import(new URL(
-          "modulos/productos.js?v=7",base
+        "modulos/productos.js?v=9",base
         ).href)
 
       ]);
