@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Sandalias | C &amp; G</title>
+
+<link rel="stylesheet" href="../catalogo.css">
+
+<style>
+
+.portada-categoria {
+  width:100%;
+  max-height:280px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-top:20px;
+  border:1px solid #e5cfc0;
+}
+
+.logo {
+  width:120px;
+  border-radius:12px;
+}
+
+header h2 {
+  margin:10px 0;
+}
+
+header p {
+  margin:5px 0;
+}
+
+</style>
+
+</head>
+
+<body data-categoria="Sandalias"
+      data-whatsapp="">
+
+<header>
+
+  <img class="logo"
+       src="../logo-navidad.png"
+       alt="Logo C & G">
+
+  <h2>C &amp; G</h2>
+
+  <p>Confecciones y Artesanías</p>
+
+  <small>Creaciones artesanales en cuero</small>
+
+</header>
+
+<main>
+
+  <div class="barra">
+
+    <a class="volver"
+       href="../index.html#catalogo">
+      ← Volver al catálogo
+    </a>
+
+    <button id="abrirCarrito">
+      🛒 Carrito
+      (<span id="contadorCarrito">0</span>)
+    </button>
+
+  </div>
+
+  <img class="portada-categoria"
+       src="../portada-chalas.jpg"
+       alt="Sandalias artesanales">
+
+  <h1>Sandalias</h1>
+
+  <p class="intro">
+    Comodidad, tradición y diseños únicos.
+    Descubre nuestras creaciones en cuero,
+    elaboradas artesanalmente.
+  </p>
+
+  <input
+    type="search"
+    id="buscador"
+    placeholder="Buscar productos..."
+    aria-label="Buscar productos">
+
+  <div id="productos">
+
+    <div class="estado">
+      Cargando creaciones...
+    </div>
+
+  </div>
+
+</main>
+
+<dialog id="ventanaCarrito">
+
+  <h2>Mi carrito de compras</h2>
+
+  <div id="listaCarrito"></div>
+
+  <button id="enviarPedido"
+          class="whatsapp">
+    Enviar pedido por WhatsApp
+  </button>
+
+  <button id="cerrarCarrito">
+    ← Seguir comprando
+  </button>
+
+</dialog>
+
+<footer>
+
+  <strong>
+    C &amp; G Confecciones y Artesanías
+  </strong>
+
+  <p>Hecho a mano con dedicación</p>
+
+  <small>Antofagasta, Chile</small>
+
+</footer>
+
+<script src="../carrito.js"></script>
+
+<script type="module"
+        src="../catalogo.js"></script>
+
+</body>
+</html>
