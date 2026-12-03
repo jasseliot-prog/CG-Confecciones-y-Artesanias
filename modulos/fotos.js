@@ -17,7 +17,8 @@
     "Otras artesanías": "Otras artesanías",
     "Mano de obra": "Mano de obra",
 "Trabajos personalizados": "Trabajos personalizados",
-"Clientes felices": "Clientes felices"
+"Clientes felices": "Clientes felices",
+"Ferias y exposiciones": "Ferias y exposiciones"
   };
 
   let ocupado = false;
