@@ -1,0 +1,27 @@
+{
+  "id": "./taller.html",
+  "name": "Mi Taller | C & G",
+  "short_name": "Mi Taller",
+  "description": "Administración de C & G Confecciones y Artesanías",
+  "start_url": "./taller.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9ef",
+  "theme_color": "#986b48",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "./icono-taller-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icono-taller-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
