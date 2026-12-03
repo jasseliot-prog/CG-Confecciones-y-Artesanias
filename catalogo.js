@@ -504,15 +504,25 @@ function enviarPedido() {
       moneda(window.CGCarrito.total())
   ].join("\n\n");
 
-  const numero =
-    document.body.dataset.whatsapp;
+    const contacto = prompt(
+    "¿A qué WhatsApp deseas enviar tu pedido?\n\n" +
+    "1. +56 9 9041 5506\n" +
+    "2. +56 9 7574 4436\n\n" +
+    "Escribe 1 o 2:"
+  );
+
+  if (contacto === null) return;
+
+  const numeros = {
+    "1": "56990415506",
+    "2": "56975744436"
+  };
+
+  const numero = numeros[contacto.trim()];
 
   if (!numero) {
-
-    alert("Falta configurar WhatsApp.");
-
+    alert("Selecciona la opción 1 o 2.");
     return;
-
   }
 
   window.open(
