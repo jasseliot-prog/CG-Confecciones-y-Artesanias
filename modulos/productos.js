@@ -24,8 +24,9 @@
     }
 
     const mano = categoria === "Mano de obra" ||
-  categoria === "Trabajos personalizados" ||
-  categoria === "Clientes felices";
+categoria === "Trabajos personalizados" ||
+categoria === "Clientes felices" ||
+categoria === "Ferias y exposiciones";
 
     const ventana = document.createElement("dialog");
 
