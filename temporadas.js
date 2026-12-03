@@ -177,7 +177,7 @@ const celebraciones = {
 
  aniversario:{
 
-  logo:"logo-normal.jpg",
+  logo:"logo-aniversario.png",
 
   mensaje:"Celebramos nuestra historia familiar.",
 
