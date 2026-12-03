@@ -136,7 +136,8 @@ function mostrarProductos(lista) {
 if (
   categoria === "Mano de obra" ||
   categoria === "Clientes felices" ||
-  categoria === "Trabajos personalizados"
+  categoria === "Trabajos personalizados" ||
+  categoria === "Ferias y exposiciones"
 ) {
 
   if (categoria === "Trabajos personalizados") {
