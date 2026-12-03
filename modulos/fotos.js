@@ -15,7 +15,9 @@
     "Monederos": "Monederos",
     "Pecheras": "Pecheras",
     "Otras artesanías": "Otras artesanías",
-    "Mano de obra": "Mano de obra"
+    "Mano de obra": "Mano de obra",
+"Trabajos personalizados": "Trabajos personalizados",
+"Clientes felices": "Clientes felices"
   };
 
   let ocupado = false;
