@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monederos | C & G</title>
+<link rel="stylesheet" href="../catalogo.css">
+</head>
+
+<body data-categoria="Monederos">
+
+<header>
+<img src="../logo-navidad.png" alt="C & G" style="width:120px">
+<h2>C & G</h2>
+<p>Confecciones y Artesanías</p>
+</header>
+
+<main>
+
+<div class="barra">
+<a class="volver" href="../index.html#catalogo">
+← Volver al catálogo
+</a>
+
+<button id="abrirCarrito">
+🛒 Carrito (<span id="contadorCarrito">0</span>)
+</button>
+</div>
+
+<img src="../portada-monederos.jpg"
+alt="Monederos"
+style="width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-top:20px">
+
+<h1>Monederos</h1>
+
+<p>Creaciones artesanales en cuero.</p>
+
+<input type="search" id="buscador"
+placeholder="Buscar monederos...">
+
+<div id="productos">
+Cargando productos...
+</div>
+
+</main>
+
+<dialog id="ventanaCarrito">
+<h2>Tu carrito</h2>
+<div id="listaCarrito"></div>
+
+<button id="enviarPedido">
+Enviar pedido por WhatsApp
+</button>
+
+<button id="cerrarCarrito">
+Cerrar
+</button>
+</dialog>
+
+<footer>
+C & G Confecciones y Artesanías
+</footer>
+
+<script src="../carrito.js"></script>
+<script type="module" src="../catalogo.js"></script>
+
+</body>
+</html>
